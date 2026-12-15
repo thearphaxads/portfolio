@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Arphaxad Nyakundi — BSc. Telecommunication & Information Engineering, Legal Transcriber, Curriculum Vitae & Handles." />
   <title>Arphaxad Nyakundi | Profile &amp; CV Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -10,21 +10,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* =====================================================================
-       FM27 TILE & CARD UI DESIGN SYSTEM
+       RESPONSIVE DESIGN SYSTEM TOKENS
        ===================================================================== */
     :root {
-      --bg: #090b12;
-      --bg-panel: #111522;
-      --bg-tile: #141928;
-      --bg-tile-hover: #192033;
-      --bg-sub: #0d101b;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
+      --bg: #070910;
+      --bg-panel: rgba(15, 19, 32, 0.88);
+      --bg-tile: rgba(19, 25, 42, 0.8);
+      --bg-tile-hover: rgba(25, 33, 55, 0.9);
+      --bg-sub: rgba(11, 14, 24, 0.76);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --text: #f8fafc;
       --text-sec: #cbd5e1;
       --text-muted: #8b98b0;
 
-      /* FM27 Color-Coded Tile Accents */
+      /* Tile Accent Colors */
       --cyan: #00d4ff;
       --cyan-bg: rgba(0, 212, 255, 0.12);
       --purple: #9d7bff;
@@ -36,18 +36,18 @@
       --rose: #f43f5e;
       --rose-bg: rgba(244, 63, 94, 0.13);
 
-      --shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.65);
-      --radius: 12px;
+      --shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.7);
+      --radius: 13px;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     [data-theme="light"] {
-      --bg: #e9eef6;
-      --bg-panel: #ffffff;
-      --bg-tile: #ffffff;
-      --bg-tile-hover: #f8fafc;
-      --bg-sub: #f1f5f9;
+      --bg: #edf2f8;
+      --bg-panel: rgba(255, 255, 255, 0.9);
+      --bg-tile: rgba(255, 255, 255, 0.86);
+      --bg-tile-hover: rgba(255, 255, 255, 0.98);
+      --bg-sub: rgba(241, 245, 249, 0.88);
       --border: rgba(15, 23, 42, 0.1);
       --border-strong: rgba(15, 23, 42, 0.18);
       --text: #0f172a;
@@ -63,7 +63,7 @@
       --amber-bg: rgba(217, 119, 6, 0.1);
       --rose: #e11d48;
       --rose-bg: rgba(225, 29, 72, 0.1);
-      --shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.1);
+      --shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.1);
     }
 
     *, *::before, *::after {
@@ -74,19 +74,19 @@
 
     html {
       scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 0%, rgba(157, 123, 255, 0.14), transparent 38%),
-        radial-gradient(circle at 88% 8%, rgba(0, 212, 255, 0.12), transparent 40%),
-        radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.08), transparent 45%);
-      background-attachment: fixed;
       color: var(--text);
       font-family: var(--font-sans);
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
+      overflow-x: hidden;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -97,48 +97,66 @@
 
     button {
       font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
     }
 
     /* =====================================================================
-       FM27 PRIMARY NAVIGATION & SECONDARY BOOKMARKS BAR
+       INTERACTIVE CANVAS BACKGROUND
+       ===================================================================== */
+    #netCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       PRIMARY NAVIGATION & BOOKMARKS BAR (Responsive Two-Tier Mobile Layout)
        ===================================================================== */
     .fm-chrome {
       position: sticky;
       top: 0;
       z-index: 50;
       background: var(--bg-panel);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
     }
 
     .fm-primary-bar {
-      max-width: 1320px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 0.6rem 1.25rem;
+      padding: 0.65rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.85rem;
       border-bottom: 1px solid var(--border);
     }
 
     .fm-brand {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     .fm-crest {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       background: linear-gradient(135deg, var(--purple), var(--cyan));
-      color: #090b12;
+      color: #070910;
       font-family: var(--font-mono);
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
     .fm-brand-text {
@@ -151,19 +169,26 @@
       font-weight: 800;
       letter-spacing: 0.02em;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .fm-brand-sub {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: var(--cyan);
+      letter-spacing: 0.06em;
     }
 
-    /* Primary Filter Tabs (Like FM27 Top Menu) */
     .fm-nav-tabs {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .fm-nav-tabs::-webkit-scrollbar {
+      display: none;
     }
 
     .fm-tab {
@@ -172,9 +197,10 @@
       color: var(--text-muted);
       font-size: 0.8rem;
       font-weight: 600;
-      padding: 0.42rem 0.85rem;
-      border-radius: 7px;
+      padding: 0.46rem 0.85rem;
+      border-radius: 8px;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.18s ease;
     }
 
@@ -185,25 +211,28 @@
 
     .fm-tab.active {
       background: var(--purple-bg);
-      border-color: rgba(157, 123, 255, 0.35);
+      border-color: rgba(157, 123, 255, 0.42);
       color: var(--text);
     }
 
     .fm-actions {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
+      flex-shrink: 0;
     }
 
     .fm-btn {
-      padding: 0.42rem 0.8rem;
-      border-radius: 7px;
+      min-height: 36px;
+      padding: 0.42rem 0.82rem;
+      border-radius: 8px;
       border: 1px solid var(--border-strong);
       background: var(--bg-sub);
       color: var(--text-sec);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.18s ease;
     }
 
@@ -223,37 +252,41 @@
       opacity: 0.9;
     }
 
-    /* Secondary Bookmarks Strip (FM27 Signature Bar) */
+    /* Secondary Bookmarks Strip */
     .fm-bookmarks-bar {
-      max-width: 1320px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 0.45rem 1.25rem;
+      padding: 0.42rem 1.25rem;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       overflow-x: auto;
-      background: var(--bg-sub);
+      scrollbar-width: none;
+    }
+
+    .fm-bookmarks-bar::-webkit-scrollbar {
+      display: none;
     }
 
     .bookmark-label {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
-      margin-right: 0.35rem;
+      margin-right: 0.25rem;
       white-space: nowrap;
     }
 
     .bookmark-chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.28rem 0.68rem;
+      gap: 0.35rem;
+      padding: 0.28rem 0.65rem;
       border-radius: 6px;
-      background: var(--bg-tile);
+      background: var(--bg-sub);
       border: 1px solid var(--border);
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 500;
       color: var(--text-sec);
       white-space: nowrap;
@@ -266,32 +299,34 @@
     }
 
     /* =====================================================================
-       PORTAL WORKSPACE & PROFILE HEADER TILE
+       PORTAL WORKSPACE & PROFILE BANNER
        ===================================================================== */
     .portal {
-      max-width: 1320px;
-      margin: 1.35rem auto 3.5rem;
-      padding: 0 1.25rem;
+      max-width: 1260px;
+      margin: clamp(0.9rem, 2.5vw, 1.5rem) auto 3.5rem;
+      padding: 0 clamp(0.75rem, 2.5vw, 1.25rem);
       display: grid;
-      gap: 1.15rem;
+      gap: clamp(0.85rem, 2vw, 1.25rem);
     }
 
     .profile-banner {
       background: var(--bg-tile);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-top: 3px solid var(--cyan);
       border-radius: var(--radius);
-      padding: 1.35rem 1.6rem;
+      padding: clamp(1rem, 2.5vw, 1.45rem);
       box-shadow: var(--shadow);
       display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 1.5rem;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 1.35rem;
       align-items: center;
     }
 
     .portrait-hex {
-      width: 96px;
-      height: 96px;
+      width: 90px;
+      height: 90px;
       border-radius: 14px;
       overflow: hidden;
       border: 2px solid var(--cyan);
@@ -299,6 +334,7 @@
       display: grid;
       place-items: center;
       box-shadow: 0 0 24px var(--cyan-bg);
+      flex-shrink: 0;
     }
 
     .portrait-hex img {
@@ -309,21 +345,25 @@
 
     .portrait-initials {
       font-family: var(--font-mono);
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       font-weight: 800;
       color: var(--cyan);
     }
 
+    .profile-identity {
+      min-width: 0;
+    }
+
     .profile-identity h1 {
-      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-size: clamp(1.32rem, 3vw, 2.05rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.15;
+      line-height: 1.18;
     }
 
     .profile-subtitle {
       color: var(--cyan);
-      font-size: 0.9rem;
+      font-size: clamp(0.82rem, 1.8vw, 0.92rem);
       font-weight: 600;
       margin: 0.25rem 0 0.75rem;
     }
@@ -331,23 +371,24 @@
     .vitals-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
 
     .vital-box {
       background: var(--bg-sub);
       border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 0.32rem 0.7rem;
-      font-size: 0.76rem;
+      padding: 0.34rem 0.68rem;
+      font-size: 0.75rem;
+      min-width: 0;
     }
 
     .vital-box span {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: var(--text-muted);
       text-transform: uppercase;
-      margin-right: 0.35rem;
+      margin-right: 0.32rem;
     }
 
     .vital-box strong {
@@ -367,13 +408,14 @@
       align-items: center;
       gap: 0.45rem;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
       color: var(--emerald);
       background: var(--emerald-bg);
       border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 0.3rem 0.75rem;
+      padding: 0.3rem 0.72rem;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .status-indicator::before {
@@ -383,6 +425,7 @@
       border-radius: 50%;
       background: var(--emerald);
       box-shadow: 0 0 8px var(--emerald);
+      flex-shrink: 0;
     }
 
     .quick-copy-row {
@@ -391,21 +434,39 @@
     }
 
     /* =====================================================================
-       12-COLUMN FM27 MODULAR TILE GRID
+       VIEW PANELS & 12-COLUMN TILE GRID
        ===================================================================== */
+    .view-panel {
+      display: none;
+      animation: fadePanel 0.22s ease;
+    }
+
+    .view-panel.active-view {
+      display: block;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
     .tile-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 1.1rem;
+      gap: clamp(0.85rem, 2vw, 1.15rem);
     }
 
     .span-12 { grid-column: span 12; }
     .span-7  { grid-column: span 7; }
     .span-6  { grid-column: span 6; }
     .span-5  { grid-column: span 5; }
+    .span-4  { grid-column: span 4; }
 
     .fm-tile {
+      min-width: 0;
       background: var(--bg-tile);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
@@ -421,13 +482,16 @@
       transform: translateY(-2px);
     }
 
-    .fm-tile.hidden-tile {
-      display: none;
+    .gateway-tile {
+      cursor: pointer;
     }
 
-    /* Color-Coded Tile Header Bar */
+    .gateway-tile:hover {
+      border-color: var(--cyan);
+    }
+
     .tile-header {
-      padding: 0.72rem 1.1rem;
+      padding: 0.72rem 1.05rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -440,12 +504,14 @@
       display: flex;
       align-items: center;
       gap: 0.55rem;
+      min-width: 0;
     }
 
     .tile-pip {
       width: 9px;
       height: 9px;
       border-radius: 2px;
+      flex-shrink: 0;
     }
 
     .tone-cyan .tile-pip    { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
@@ -462,48 +528,44 @@
 
     .tile-title {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .expand-card-btn {
-      background: var(--bg-sub);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
+    .tile-action-link {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      padding: 0.22rem 0.55rem;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .expand-card-btn:hover {
+      font-size: 0.7rem;
       color: var(--cyan);
-      border-color: var(--cyan);
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .tile-body {
-      padding: 1.15rem;
+      padding: clamp(0.95rem, 2vw, 1.2rem);
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.85rem;
+      min-width: 0;
     }
 
-    /* Profile Summary Tile */
+    /* Summary & Gateway Styles */
     .summary-copy {
-      font-size: 0.89rem;
+      font-size: 0.9rem;
       color: var(--text-sec);
-      line-height: 1.62;
+      line-height: 1.65;
     }
 
     .highlight-trio {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.6rem;
       margin-top: auto;
     }
@@ -512,38 +574,73 @@
       background: var(--bg-sub);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.65rem 0.75rem;
+      padding: 0.62rem 0.72rem;
+      min-width: 0;
     }
 
     .mini-stat small {
       display: block;
       font-family: var(--font-mono);
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       text-transform: uppercase;
       color: var(--text-muted);
     }
 
     .mini-stat strong {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--cyan);
       margin-top: 0.15rem;
     }
 
-    /* Contacts & Social Handles Tile */
+    .gateway-headline {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .gateway-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .gateway-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: auto;
+    }
+
+    .gateway-tags span {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.22rem 0.52rem;
+      border-radius: 5px;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      color: var(--text-sec);
+    }
+
+    /* Handles Grid */
     .handle-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.55rem;
     }
 
+    .handle-grid.wide {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     .handle-tile {
+      min-width: 0;
+      min-height: 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.6rem 0.75rem;
-      border-radius: 8px;
+      padding: 0.6rem 0.78rem;
+      border-radius: 9px;
       background: var(--bg-sub);
       border: 1px solid var(--border);
       font-size: 0.79rem;
@@ -556,13 +653,14 @@
     }
 
     .handle-info {
-      overflow: hidden;
+      min-width: 0;
+      flex: 1;
     }
 
     .handle-platform {
       display: block;
       font-family: var(--font-mono);
-      font-size: 0.64rem;
+      font-size: 0.63rem;
       text-transform: uppercase;
       color: var(--text-muted);
     }
@@ -577,13 +675,14 @@
     }
 
     .copy-tag {
+      min-height: 30px;
       background: var(--bg-tile);
       border: 1px solid var(--border);
       color: var(--cyan);
       font-family: var(--font-mono);
-      font-size: 0.65rem;
-      padding: 0.18rem 0.45rem;
-      border-radius: 4px;
+      font-size: 0.66rem;
+      padding: 0.22rem 0.52rem;
+      border-radius: 5px;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -592,12 +691,12 @@
       border-color: var(--cyan);
     }
 
-    /* Experience & Education Rows inside Tiles */
+    /* Detailed Timeline Rows */
     .data-row {
       background: var(--bg-sub);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 0.85rem 0.95rem;
+      padding: 0.88rem 0.98rem;
     }
 
     .row-top {
@@ -609,7 +708,7 @@
     }
 
     .row-title {
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -650,15 +749,15 @@
 
     .bullet-list {
       list-style: none;
-      margin-top: 0.5rem;
+      margin-top: 0.52rem;
       display: grid;
-      gap: 0.28rem;
-      font-size: 0.81rem;
+      gap: 0.32rem;
+      font-size: 0.82rem;
       color: var(--text-sec);
     }
 
     .bullet-list li {
-      padding-left: 0.9rem;
+      padding-left: 0.95rem;
       position: relative;
     }
 
@@ -671,15 +770,15 @@
 
     .lang-strip {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.55rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
     }
 
     .lang-tile {
       background: var(--bg-sub);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.55rem 0.8rem;
+      padding: 0.6rem 0.85rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -692,22 +791,22 @@
       font-size: 0.7rem;
       color: var(--purple);
       background: var(--purple-bg);
-      padding: 0.15rem 0.45rem;
+      padding: 0.16rem 0.48rem;
       border-radius: 4px;
     }
 
-    /* Career Strengths (FM27 Attribute Cards Grid) */
+    /* Career Strengths */
     .strengths-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.65rem;
+      gap: 0.68rem;
     }
 
     .attr-card {
       background: var(--bg-sub);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem 0.85rem;
+      border-radius: 9px;
+      padding: 0.82rem 0.92rem;
     }
 
     .attr-head {
@@ -715,45 +814,45 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.4rem;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.35rem;
     }
 
     .attr-head h3 {
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .attr-tag {
       font-family: var(--font-mono);
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 700;
       color: var(--amber);
       background: var(--amber-bg);
-      padding: 0.12rem 0.42rem;
+      padding: 0.14rem 0.45rem;
       border-radius: 4px;
       flex-shrink: 0;
     }
 
     .attr-card p {
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       color: var(--text-sec);
-      line-height: 1.48;
+      line-height: 1.5;
     }
 
-    /* Core Skills (FM27 Attribute Rating Table) */
+    /* Core Skills Bars */
     .skill-bars {
       display: grid;
-      gap: 0.55rem;
+      gap: 0.58rem;
     }
 
     .skill-row {
       background: var(--bg-sub);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 0.52rem 0.75rem;
+      border-radius: 8px;
+      padding: 0.58rem 0.8rem;
       display: grid;
-      grid-template-columns: 1fr 84px;
+      grid-template-columns: minmax(0, 1fr) 88px;
       align-items: center;
       gap: 0.75rem;
     }
@@ -781,142 +880,55 @@
       background: linear-gradient(90deg, var(--purple), var(--cyan));
     }
 
-    /* Referees Grid */
-    .ref-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
-    }
-
-    .ref-tile {
-      background: var(--bg-sub);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 0.85rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .ref-tile h3 {
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .ref-tile p {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 0.1rem;
-    }
-
-    .ref-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.3rem;
-    }
-
-    .ref-phone {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--cyan);
-    }
-
-    /* Photo Gallery Tile */
+    /* Photo Gallery */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
 
     .photo-card {
       background: var(--bg-sub);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       overflow: hidden;
     }
 
     .photo-card img {
       width: 100%;
-      height: 165px;
+      height: 180px;
       object-fit: cover;
       display: block;
     }
 
     .photo-card figcaption {
-      padding: 0.55rem 0.75rem;
-      font-size: 0.78rem;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.8rem;
       color: var(--text-sec);
     }
 
     /* =====================================================================
-       FM27 DETAIL CARD MODAL (Opens when clicking "Inspect Card" on any tile)
+       TABLET BREAKPOINT (<= 1024px)
        ===================================================================== */
-    .card-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(4, 6, 12, 0.78);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-    }
+    @media (max-width: 1024px) {
+      .fm-primary-bar {
+        flex-wrap: wrap;
+        padding: 0.6rem 1rem;
+      }
 
-    .card-modal-backdrop.open {
-      display: flex;
-    }
+      .fm-nav-tabs {
+        order: 3;
+        width: 100%;
+        padding-top: 0.45rem;
+        border-top: 1px solid var(--border);
+      }
 
-    .card-modal {
-      width: min(680px, 100%);
-      max-height: 85vh;
-      overflow-y: auto;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-strong);
-      border-top: 3px solid var(--cyan);
-      border-radius: 14px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
-    }
+      .fm-bookmarks-bar {
+        padding: 0.4rem 1rem;
+      }
 
-    .modal-head {
-      padding: 0.9rem 1.25rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .modal-head h3 {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--cyan);
-    }
-
-    .modal-close {
-      background: var(--bg-sub);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.8rem;
-    }
-
-    .modal-body {
-      padding: 1.35rem;
-      display: grid;
-      gap: 0.9rem;
-    }
-
-    /* Responsive */
-    @media (max-width: 960px) {
       .profile-banner {
-        grid-template-columns: auto 1fr;
+        grid-template-columns: auto minmax(0, 1fr);
       }
 
       .banner-right {
@@ -924,44 +936,128 @@
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border);
       }
 
-      .span-7, .span-6, .span-5 {
+      .span-7, .span-6, .span-5, .span-4 {
         grid-column: span 12;
+      }
+
+      .handle-grid.wide {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 640px) {
+    /* =====================================================================
+       MOBILE PHONE BREAKPOINT (<= 680px)
+       ===================================================================== */
+    @media (max-width: 680px) {
+      .fm-brand-sub {
+        display: none;
+      }
+
+      .fm-btn {
+        min-height: 38px;
+        padding: 0.4rem 0.68rem;
+        font-size: 0.74rem;
+      }
+
+      .fm-tab {
+        min-height: 38px;
+        padding: 0.45rem 0.78rem;
+        font-size: 0.78rem;
+      }
+
       .profile-banner {
-        grid-template-columns: 1fr;
-        text-align: center;
+        grid-template-columns: 68px minmax(0, 1fr);
+        gap: 0.85rem;
+        align-items: start;
       }
 
       .portrait-hex {
-        margin: 0 auto;
+        width: 68px;
+        height: 68px;
+        border-radius: 12px;
+      }
+
+      .portrait-initials {
+        font-size: 1.4rem;
+      }
+
+      .profile-subtitle {
+        margin-bottom: 0;
       }
 
       .vitals-strip {
-        justify-content: center;
+        grid-column: span 2;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+        margin-top: 0.25rem;
+      }
+
+      .vital-box {
+        padding: 0.42rem 0.6rem;
+      }
+
+      .vital-box span {
+        display: block;
+        margin-bottom: 0.1rem;
       }
 
       .banner-right {
-        grid-column: span 1;
+        grid-column: span 2;
         flex-direction: column;
+        align-items: stretch;
+        gap: 0.55rem;
+      }
+
+      .status-indicator {
+        justify-content: center;
+      }
+
+      .quick-copy-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+      }
+
+      .quick-copy-row .fm-btn {
+        min-height: 44px;
+        width: 100%;
       }
 
       .highlight-trio,
       .handle-grid,
+      .handle-grid.wide,
       .strengths-grid,
-      .ref-grid,
       .lang-strip {
         grid-template-columns: 1fr;
       }
+
+      .fm-tile:hover {
+        transform: none;
+      }
     }
 
-    /* Print / Save as Clean PDF */
+    /* =====================================================================
+       SMALL PHONE BREAKPOINT (<= 380px)
+       ===================================================================== */
+    @media (max-width: 380px) {
+      .vitals-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-row {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+      }
+    }
+
+    /* Print / Save Full CV as PDF (Automatically reveals all detail sections) */
     @media print {
-      .no-print, .fm-chrome, .expand-card-btn, .copy-tag {
+      #netCanvas, .no-print, .fm-chrome, .copy-tag, #view-home {
         display: none !important;
       }
 
@@ -973,10 +1069,16 @@
       .portal {
         margin: 0;
         padding: 0;
+        gap: 0.85rem;
       }
 
-      .profile-banner, .fm-tile, .data-row, .attr-card, .skill-row, .ref-tile, .handle-tile {
+      .view-panel.print-include {
+        display: block !important;
+      }
+
+      .profile-banner, .fm-tile, .data-row, .attr-card, .skill-row, .handle-tile {
         background: #ffffff !important;
+        backdrop-filter: none !important;
         border: 1px solid #cbd5e1 !important;
         box-shadow: none !important;
         break-inside: avoid;
@@ -989,32 +1091,35 @@
   </style>
 </head>
 <body>
-  <!-- FM27 Primary Chrome & Bookmarks Bar -->
+  <!-- Interactive Signal-Network Background -->
+  <canvas id="netCanvas" aria-hidden="true"></canvas>
+
+  <!-- Primary Navigation & Bookmarks Bar -->
   <header class="fm-chrome no-print">
     <div class="fm-primary-bar">
-      <div class="fm-brand">
+      <div class="fm-brand" data-switch="home">
         <div class="fm-crest">AN</div>
         <div class="fm-brand-text">
           <span class="fm-brand-title">Arphaxad Nyakundi</span>
-          <span class="fm-brand-sub">PORTAL // CURRICULUM VITAE</span>
+          <span class="fm-brand-sub">CURRICULUM VITAE</span>
         </div>
       </div>
 
-      <nav class="fm-nav-tabs" aria-label="Portal views">
-        <button class="fm-tab active" data-view="all">Portal Overview</button>
-        <button class="fm-tab" data-view="career">Career &amp; Education</button>
-        <button class="fm-tab" data-view="attributes">Strengths &amp; Skills</button>
-        <button class="fm-tab" data-view="network">Contacts &amp; Referees</button>
+      <nav class="fm-nav-tabs" aria-label="Portal sections">
+        <button class="fm-tab active" data-tab="home">Home</button>
+        <button class="fm-tab" data-tab="career">Career &amp; Education</button>
+        <button class="fm-tab" data-tab="attributes">Strengths &amp; Skills</button>
+        <button class="fm-tab" data-tab="network">Contacts &amp; Handles</button>
       </nav>
 
       <div class="fm-actions">
         <button type="button" class="fm-btn" id="themeToggle">Light Skin</button>
-        <button type="button" class="fm-btn accent" id="printBtn">Save / Print PDF</button>
+        <button type="button" class="fm-btn accent" id="printBtn">Save PDF</button>
       </div>
     </div>
 
     <div class="fm-bookmarks-bar">
-      <span class="bookmark-label">Bookmarks:</span>
+      <span class="bookmark-label">Links:</span>
       <a href="mailto:arphaxadnyakundi@gmail.com" class="bookmark-chip">Email</a>
       <a href="tel:+254795672360" class="bookmark-chip">+254 795 672 360</a>
       <a href="https://www.linkedin.com/in/arphaxad-nyakundi-387b961b2/" target="_blank" rel="noopener" class="bookmark-chip">LinkedIn &nearr;</a>
@@ -1025,7 +1130,7 @@
   </header>
 
   <main class="portal">
-    <!-- Top Profile Header Tile -->
+    <!-- Persistent Profile Header Banner -->
     <section class="profile-banner">
       <div class="portrait-hex">
         <img
@@ -1040,12 +1145,13 @@
       <div class="profile-identity">
         <h1 id="cfg-name">Arphaxad Nyakundi</h1>
         <p class="profile-subtitle" id="cfg-role">BSc. Telecommunication &amp; Information Engineering</p>
-        <div class="vitals-strip">
-          <div class="vital-box"><span>Base</span><strong id="cfg-location">Nyeri, Kenya</strong></div>
-          <div class="vital-box"><span>Institution</span><strong>DeKUT</strong></div>
-          <div class="vital-box"><span>KCSE</span><strong>B+ (75/84 pts)</strong></div>
-          <div class="vital-box"><span>Languages</span><strong>English &amp; Kiswahili</strong></div>
-        </div>
+      </div>
+
+      <div class="vitals-strip">
+        <div class="vital-box"><span>Base</span><strong id="cfg-location">Nyeri, Kenya</strong></div>
+        <div class="vital-box"><span>Institution</span><strong>DeKUT</strong></div>
+        <div class="vital-box"><span>KCSE</span><strong>B+ (75/84 pts)</strong></div>
+        <div class="vital-box"><span>Languages</span><strong>English &amp; Kiswahili</strong></div>
       </div>
 
       <div class="banner-right no-print">
@@ -1057,158 +1163,235 @@
       </div>
     </section>
 
-    <!-- Modular 12-Column FM27 Tile Grid -->
-    <section class="tile-grid" id="tileGrid">
-      <!-- Tile 1: Profile Summary -->
-      <article class="fm-tile tone-cyan span-7" data-group="career">
-        <div class="tile-header">
-          <div class="tile-header-left">
-            <span class="tile-pip"></span>
-            <h2 class="tile-title">Profile Overview</h2>
-          </div>
-          <button type="button" class="expand-card-btn no-print" data-modal="summary">Card &nearr;</button>
-        </div>
-        <div class="tile-body">
-          <p class="summary-copy" id="cfg-summary"></p>
-          <div class="highlight-trio">
-            <div class="mini-stat">
-              <small>Discipline</small>
-              <strong>Telecom &amp; Info Eng</strong>
+    <!-- ===================================================================
+         VIEW 1: CLEAN HOME OVERVIEW
+         =================================================================== -->
+    <section class="view-panel active-view" id="view-home">
+      <div class="tile-grid">
+        <!-- Short Intro Tile -->
+        <article class="fm-tile tone-cyan span-7">
+          <div class="tile-header">
+            <div class="tile-header-left">
+              <span class="tile-pip"></span>
+              <h2 class="tile-title">At a Glance</h2>
             </div>
-            <div class="mini-stat">
-              <small>Transcription</small>
-              <strong>Legal &amp; Audio-to-Text</strong>
+            <button type="button" class="tile-action-link" style="background:none;border:none;cursor:pointer;" data-switch="career">Full Statement &rarr;</button>
+          </div>
+          <div class="tile-body">
+            <p class="summary-copy" id="cfg-shortIntro"></p>
+            <div class="highlight-trio">
+              <div class="mini-stat">
+                <small>Academic Track</small>
+                <strong>BSc. Telecom &amp; Info Eng</strong>
+              </div>
+              <div class="mini-stat">
+                <small>Experience</small>
+                <strong>Transcription &amp; Operations</strong>
+              </div>
+              <div class="mini-stat">
+                <small>Core Standard</small>
+                <strong>Precision &amp; Confidentiality</strong>
+              </div>
             </div>
-            <div class="mini-stat">
-              <small>Operations</small>
-              <strong>Inventory &amp; Team Lead</strong>
+          </div>
+        </article>
+
+        <!-- Quick Contacts Tile -->
+        <article class="fm-tile tone-rose span-5">
+          <div class="tile-header">
+            <div class="tile-header-left">
+              <span class="tile-pip"></span>
+              <h2 class="tile-title">Direct Handles</h2>
+            </div>
+            <button type="button" class="tile-action-link" style="background:none;border:none;cursor:pointer;" data-switch="network">All Links &rarr;</button>
+          </div>
+          <div class="tile-body">
+            <div class="handle-grid" id="homeHandlesContainer"></div>
+          </div>
+        </article>
+
+        <!-- Gateway 1: Career & Education -->
+        <article class="fm-tile tone-emerald span-4 gateway-tile" data-switch="career">
+          <div class="tile-header">
+            <div class="tile-header-left">
+              <span class="tile-pip"></span>
+              <h2 class="tile-title">Career &amp; Education</h2>
+            </div>
+            <span class="tile-action-link">Explore &rarr;</span>
+          </div>
+          <div class="tile-body">
+            <h3 class="gateway-headline">DeKUT Engineering &amp; Industry Roles</h3>
+            <p class="gateway-sub">View full timeline across Telecommunication Engineering, Legal Transcription, and Operations.</p>
+            <div class="gateway-tags">
+              <span>DeKUT (2024–Date)</span>
+              <span>TranscribeMe</span>
+              <span>Kapsabet Boys</span>
             </div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <!-- Tile 2: Contacts & Social Handles -->
-      <article class="fm-tile tone-rose span-5" data-group="network">
-        <div class="tile-header">
-          <div class="tile-header-left">
-            <span class="tile-pip"></span>
-            <h2 class="tile-title">Contacts &amp; Handles</h2>
+        <!-- Gateway 2: Strengths & Skills -->
+        <article class="fm-tile tone-amber span-4 gateway-tile" data-switch="attributes">
+          <div class="tile-header">
+            <div class="tile-header-left">
+              <span class="tile-pip"></span>
+              <h2 class="tile-title">Strengths &amp; Skills</h2>
+            </div>
+            <span class="tile-action-link">Explore &rarr;</span>
           </div>
-          <button type="button" class="expand-card-btn no-print" data-modal="handles">Card &nearr;</button>
-        </div>
-        <div class="tile-body">
-          <div class="handle-grid" id="handlesContainer"></div>
-        </div>
-      </article>
+          <div class="tile-body">
+            <h3 class="gateway-headline">6 Career Strengths &amp; 8 Core Skills</h3>
+            <p class="gateway-sub">Inspect detailed analytical, documentation, transcription, and verification proficiencies.</p>
+            <div class="gateway-tags">
+              <span>Problem-Solving</span>
+              <span>Data Accuracy</span>
+              <span>Time-Stamping</span>
+            </div>
+          </div>
+        </article>
 
-      <!-- Tile 3: Experience -->
-      <article class="fm-tile tone-emerald span-6" data-group="career">
-        <div class="tile-header">
-          <div class="tile-header-left">
-            <span class="tile-pip"></span>
-            <h2 class="tile-title">Experience History</h2>
+        <!-- Gateway 3: Contacts & Media -->
+        <article class="fm-tile tone-purple span-4 gateway-tile" data-switch="network">
+          <div class="tile-header">
+            <div class="tile-header-left">
+              <span class="tile-pip"></span>
+              <h2 class="tile-title">Contacts &amp; Gallery</h2>
+            </div>
+            <span class="tile-action-link">Open &rarr;</span>
           </div>
-          <button type="button" class="expand-card-btn no-print" data-modal="experience">Card &nearr;</button>
-        </div>
-        <div class="tile-body" id="experienceContainer"></div>
-      </article>
+          <div class="tile-body">
+            <h3 class="gateway-headline">Connect &amp; Download CV</h3>
+            <p class="gateway-sub">Access direct phone, email, LinkedIn, X, Instagram, GitHub, and media highlights.</p>
+            <div class="gateway-tags">
+              <span>LinkedIn</span>
+              <span>X (@Arpha_2)</span>
+              <span>Instagram</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <!-- Tile 4: Education & Languages -->
-      <article class="fm-tile tone-purple span-6" data-group="career">
-        <div class="tile-header">
-          <div class="tile-header-left">
-            <span class="tile-pip"></span>
-            <h2 class="tile-title">Education &amp; Languages</h2>
+    <!-- ===================================================================
+         VIEW 2: CAREER & EDUCATION
+         =================================================================== -->
+    <section class="view-panel print-include" id="view-career">
+      <div class="tile-grid">
+        <article class="fm-tile tone-cyan span-12">
+          <div class="tile-header">
+            <div class="tile-header-left">
+              <span class="tile-pip"></span>
+              <h2 class="tile-title">Personal Statement</h2>
+            </div>
           </div>
-          <button type="button" class="expand-card-btn no-print" data-modal="education">Card &nearr;</button>
-        </div>
-        <div class="tile-body">
-          <div id="educationContainer" style="display:grid; gap:0.75rem;"></div>
-          <div class="lang-strip" id="languagesContainer"></div>
-        </div>
-      </article>
+          <div class="tile-body">
+            <p class="summary-copy" id="cfg-summary"></p>
+          </div>
+        </article>
 
-      <!-- Tile 5: Career Strengths -->
-      <article class="fm-tile tone-amber span-7" data-group="attributes">
-        <div class="tile-header">
-          <div class="tile-header-left">
-            <span class="tile-pip"></span>
-            <h2 class="tile-title">Career Strengths</h2>
+        <article class="fm-tile tone-emerald span-6">
+          <div class="tile-header">
+            <div class="tile-header-left">
+              <span class="tile-pip"></span>
+              <h2 class="tile-title">Experience History</h2>
+            </div>
           </div>
-          <button type="button" class="expand-card-btn no-print" data-modal="strengths">Card &nearr;</button>
-        </div>
-        <div class="tile-body">
-          <div class="strengths-grid" id="strengthsContainer"></div>
-        </div>
-      </article>
+          <div class="tile-body" id="experienceContainer"></div>
+        </article>
 
-      <!-- Tile 6: Core Skills -->
-      <article class="fm-tile tone-cyan span-5" data-group="attributes">
-        <div class="tile-header">
-          <div class="tile-header-left">
-            <span class="tile-pip"></span>
-            <h2 class="tile-title">Key Skills &amp; Proficiencies</h2>
+        <article class="fm-tile tone-purple span-6">
+          <div class="tile-header">
+            <div class="tile-header-left">
+              <span class="tile-pip"></span>
+              <h2 class="tile-title">Education &amp; Languages</h2>
+            </div>
           </div>
-          <button type="button" class="expand-card-btn no-print" data-modal="skills">Card &nearr;</button>
-        </div>
-        <div class="tile-body">
-          <div class="skill-bars" id="skillsContainer"></div>
-        </div>
-      </article>
+          <div class="tile-body">
+            <div id="educationContainer" style="display:grid; gap:0.75rem;"></div>
+            <div class="lang-strip" id="languagesContainer"></div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <!-- Tile 7: Referees -->
-      <article class="fm-tile tone-purple span-12" data-group="network">
-        <div class="tile-header">
-          <div class="tile-header-left">
-            <span class="tile-pip"></span>
-            <h2 class="tile-title">Referees</h2>
+    <!-- ===================================================================
+         VIEW 3: STRENGTHS & SKILLS
+         =================================================================== -->
+    <section class="view-panel print-include" id="view-attributes">
+      <div class="tile-grid">
+        <article class="fm-tile tone-amber span-7">
+          <div class="tile-header">
+            <div class="tile-header-left">
+              <span class="tile-pip"></span>
+              <h2 class="tile-title">Career Strengths</h2>
+            </div>
           </div>
-          <button type="button" class="expand-card-btn no-print" data-modal="referees">Card &nearr;</button>
-        </div>
-        <div class="tile-body">
-          <div class="ref-grid" id="refereesContainer"></div>
-        </div>
-      </article>
+          <div class="tile-body">
+            <div class="strengths-grid" id="strengthsContainer"></div>
+          </div>
+        </article>
 
-      <!-- Tile 8: Photo Gallery (Shown automatically once you add photos in PROFILE_DATA.photos) -->
-      <article class="fm-tile tone-emerald span-12 no-print" id="galleryTile" data-group="network" style="display:none;">
-        <div class="tile-header">
-          <div class="tile-header-left">
-            <span class="tile-pip"></span>
-            <h2 class="tile-title">Media &amp; Highlights</h2>
+        <article class="fm-tile tone-cyan span-5">
+          <div class="tile-header">
+            <div class="tile-header-left">
+              <span class="tile-pip"></span>
+              <h2 class="tile-title">Key Skills &amp; Proficiencies</h2>
+            </div>
           </div>
-        </div>
-        <div class="tile-body">
-          <div class="gallery-grid" id="galleryContainer"></div>
-        </div>
-      </article>
+          <div class="tile-body">
+            <div class="skill-bars" id="skillsContainer"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 4: CONTACTS, HANDLES & GALLERY
+         =================================================================== -->
+    <section class="view-panel print-include" id="view-network">
+      <div class="tile-grid">
+        <article class="fm-tile tone-rose span-12">
+          <div class="tile-header">
+            <div class="tile-header-left">
+              <span class="tile-pip"></span>
+              <h2 class="tile-title">Contacts &amp; Social Handles</h2>
+            </div>
+          </div>
+          <div class="tile-body">
+            <div class="handle-grid wide" id="fullHandlesContainer"></div>
+          </div>
+        </article>
+
+        <article class="fm-tile tone-emerald span-12 no-print" id="galleryTile" style="display:none;">
+          <div class="tile-header">
+            <div class="tile-header-left">
+              <span class="tile-pip"></span>
+              <h2 class="tile-title">Media &amp; Highlights</h2>
+            </div>
+          </div>
+          <div class="tile-body">
+            <div class="gallery-grid" id="galleryContainer"></div>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 
-  <!-- FM27 Pop-out Detail Card Modal -->
-  <div class="card-modal-backdrop no-print" id="cardModalBackdrop" role="dialog" aria-modal="true">
-    <div class="card-modal">
-      <div class="modal-head">
-        <h3 id="modalTitle">Detail Card</h3>
-        <button type="button" class="modal-close" id="modalCloseBtn">Close [ESC]</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
-  </div>
-
   <script>
     // =========================================================================
-    // PROFILE DATA — Extracted from ARPHA CV.pdf. Edit here anytime to update.
+    // PROFILE DATA — Edit any value below to update your page manually
     // =========================================================================
     const PROFILE_DATA = {
       name: "Arphaxad Nyakundi",
       role: "BSc. Telecommunication & Information Engineering",
-      status: "Available // Open to Opportunities",
+      status: "Open to Opportunities",
       location: "Nyeri, Kenya",
       email: "arphaxadnyakundi@gmail.com",
       phone: "+254795672360",
-      phoneDisplay: "+254 795 672 360",
-      photo: "assets/profile.jpg", // Upload your photo as assets/profile.jpg in vscode.dev
+      photo: "assets/profile.jpg",
+
+      shortIntro:
+        "Telecommunications and Information Engineering undergraduate at DeKUT with proven experience in legal transcription and operational inventory management. Focused on precision, clear technical communication, and reliable delivery under tight deadlines.",
 
       summary:
         "Motivated and detail-oriented professional with a background in Telecommunications Engineering and experience in legal transcription. Demonstrates strong analytical ability, exceptional attention to detail, and excellent written communication skills. Proven ability to manage tasks efficiently, meet tight deadlines, and maintain strict confidentiality. A results-driven and fast learner who works effectively both independently and in team environments, upholds integrity, and consistently delivers accurate, high-quality work under minimal supervision and time pressure.",
@@ -1308,28 +1491,152 @@
         { name: "Research & Fact Verification", level: 90 }
       ],
 
-      referees: [
-        {
-          name: "Mr. Daniel Bore",
-          role: "Teacher",
-          phoneDisplay: "+254 701 004 867",
-          phoneRaw: "+254701004867"
-        },
-        {
-          name: "Madam Mercy Korir",
-          role: "Businesswoman, Nakuru - Kenya",
-          phoneDisplay: "+254 778 572 763",
-          phoneRaw: "+254778572763"
-        }
-      ],
-
-      // Add photos anytime by uploading to assets/ and listing below:
-      // Example: { src: "assets/photo1.jpg", caption: "Campus & Engineering" }
       photos: []
     };
 
     // =========================================================================
-    // TILE & CARD RENDER ENGINE
+    // INTERACTIVE SIGNAL-NETWORK BACKGROUND (Responsive to Viewport & Touch)
+    // =========================================================================
+    function initInteractiveCanvas() {
+      const canvas = document.getElementById("netCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      const pointer = { x: null, y: null, radius: width < 680 ? 120 : 170 };
+      const pulses = [];
+
+      window.addEventListener("pointermove", (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }, { passive: true });
+
+      window.addEventListener("pointerleave", () => {
+        pointer.x = null;
+        pointer.y = null;
+      });
+
+      window.addEventListener("pointerdown", (e) => {
+        if (reducedMotion) return;
+        pulses.push({ x: e.clientX, y: e.clientY, r: 0, maxR: width < 680 ? 180 : 260, alpha: 0.5 });
+        nodes.forEach((n) => {
+          const dx = n.x - e.clientX;
+          const dy = n.y - e.clientY;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 0 && dist < 160) {
+            const force = (160 - dist) / 160;
+            n.vx += (dx / dist) * force * 2.2;
+            n.vy += (dy / dist) * force * 2.2;
+          }
+        });
+      }, { passive: true });
+
+      const isMobile = width < 680;
+      const nodeCount = isMobile ? 28 : Math.min(68, Math.floor((width * height) / 18000));
+      const linkDist = isMobile ? 105 : 135;
+
+      const nodes = Array.from({ length: nodeCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6,
+        size: Math.random() * 1.6 + 1.2
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+        const nodeColor = isDark ? "0, 212, 255" : "2, 132, 199";
+        const linkColor = isDark ? "157, 123, 255" : "109, 40, 217";
+
+        for (let i = pulses.length - 1; i >= 0; i--) {
+          const p = pulses[i];
+          p.r += 5;
+          p.alpha *= 0.96;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${nodeColor}, ${p.alpha})`;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          if (p.r >= p.maxR || p.alpha < 0.02) pulses.splice(i, 1);
+        }
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!reducedMotion) {
+            n.x += n.vx;
+            n.y += n.vy;
+            n.vx *= 0.992;
+            n.vy *= 0.992;
+
+            if (Math.hypot(n.vx, n.vy) < 0.22) {
+              n.vx += (Math.random() - 0.5) * 0.07;
+              n.vy += (Math.random() - 0.5) * 0.07;
+            }
+
+            if (n.x < 0 || n.x > width) n.vx *= -1;
+            if (n.y < 0 || n.y > height) n.vy *= -1;
+          }
+
+          if (pointer.x !== null) {
+            const dx = pointer.x - n.x;
+            const dy = pointer.y - n.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < pointer.radius) {
+              const alpha = (1 - dist / pointer.radius) * 0.5;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.strokeStyle = `rgba(${nodeColor}, ${alpha})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < linkDist) {
+              const alpha = (1 - dist / linkDist) * (isDark ? 0.22 : 0.15);
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(${linkColor}, ${alpha})`;
+              ctx.lineWidth = 0.85;
+              ctx.stroke();
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${nodeColor}, ${isDark ? 0.62 : 0.48})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+
+    // =========================================================================
+    // RENDER & VIEW SWITCHING LOGIC
     // =========================================================================
     const copyText = async (text, btn) => {
       try {
@@ -1342,20 +1649,10 @@
       }
     };
 
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("cfg-name").textContent = PROFILE_DATA.name;
-      document.getElementById("cfg-role").textContent = PROFILE_DATA.role;
-      document.getElementById("cfg-location").textContent = PROFILE_DATA.location;
-      document.getElementById("cfg-status").textContent = PROFILE_DATA.status;
-      document.getElementById("cfg-summary").textContent = PROFILE_DATA.summary;
-      document.getElementById("profilePhoto").src = PROFILE_DATA.photo;
-
-      document.getElementById("copyEmailTop").addEventListener("click", (e) => copyText(PROFILE_DATA.email, e.target));
-      document.getElementById("copyPhoneTop").addEventListener("click", (e) => copyText(PROFILE_DATA.phone, e.target));
-
-      // Render Contacts & Social Handles
-      const handlesEl = document.getElementById("handlesContainer");
-      handlesEl.innerHTML = PROFILE_DATA.handles
+    function renderHandles(containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = PROFILE_DATA.handles
         .map((h) => {
           const ext = h.href.startsWith("http") ? 'target="_blank" rel="noopener"' : "";
           const action = h.copy
@@ -1373,11 +1670,41 @@
         })
         .join("");
 
-      handlesEl.querySelectorAll("[data-copy]").forEach((btn) =>
-        btn.addEventListener("click", () => copyText(btn.dataset.copy, btn))
+      el.querySelectorAll("[data-copy]").forEach((btn) =>
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          copyText(btn.dataset.copy, btn);
+        })
       );
+    }
 
-      // Render Experience
+    function switchView(viewName) {
+      document.querySelectorAll(".fm-tab").forEach((t) =>
+        t.classList.toggle("active", t.dataset.tab === viewName)
+      );
+      document.querySelectorAll(".view-panel").forEach((panel) =>
+        panel.classList.toggle("active-view", panel.id === `view-${viewName}`)
+      );
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initInteractiveCanvas();
+
+      document.getElementById("cfg-name").textContent = PROFILE_DATA.name;
+      document.getElementById("cfg-role").textContent = PROFILE_DATA.role;
+      document.getElementById("cfg-location").textContent = PROFILE_DATA.location;
+      document.getElementById("cfg-status").textContent = PROFILE_DATA.status;
+      document.getElementById("cfg-shortIntro").textContent = PROFILE_DATA.shortIntro;
+      document.getElementById("cfg-summary").textContent = PROFILE_DATA.summary;
+      document.getElementById("profilePhoto").src = PROFILE_DATA.photo;
+
+      document.getElementById("copyEmailTop").addEventListener("click", (e) => copyText(PROFILE_DATA.email, e.target));
+      document.getElementById("copyPhoneTop").addEventListener("click", (e) => copyText(PROFILE_DATA.phone, e.target));
+
+      renderHandles("homeHandlesContainer");
+      renderHandles("fullHandlesContainer");
+
       document.getElementById("experienceContainer").innerHTML = PROFILE_DATA.experience
         .map(
           (exp) => `
@@ -1395,7 +1722,6 @@
         )
         .join("");
 
-      // Render Education & Languages
       document.getElementById("educationContainer").innerHTML = PROFILE_DATA.education
         .map(
           (ed) => `
@@ -1415,7 +1741,6 @@
         .map((l) => `<div class="lang-tile">${l.name} <span>${l.level}</span></div>`)
         .join("");
 
-      // Render Career Strengths
       document.getElementById("strengthsContainer").innerHTML = PROFILE_DATA.strengths
         .map(
           (s) => `
@@ -1430,7 +1755,6 @@
         )
         .join("");
 
-      // Render Skills with Attribute Bars
       document.getElementById("skillsContainer").innerHTML = PROFILE_DATA.skills
         .map(
           (sk) => `
@@ -1444,30 +1768,6 @@
         )
         .join("");
 
-      // Render Referees
-      const refEl = document.getElementById("refereesContainer");
-      refEl.innerHTML = PROFILE_DATA.referees
-        .map(
-          (r) => `
-          <div class="ref-tile">
-            <div>
-              <h3>${r.name}</h3>
-              <p>${r.role}</p>
-            </div>
-            <div class="ref-actions">
-              <a class="ref-phone" href="tel:${r.phoneRaw}">${r.phoneDisplay}</a>
-              <button type="button" class="copy-tag no-print" data-copy="${r.phoneRaw}">Copy Tel</button>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-
-      refEl.querySelectorAll("[data-copy]").forEach((btn) =>
-        btn.addEventListener("click", () => copyText(btn.dataset.copy, btn))
-      );
-
-      // Render Photos if provided
       if (Array.isArray(PROFILE_DATA.photos) && PROFILE_DATA.photos.length > 0) {
         document.getElementById("galleryTile").style.display = "flex";
         document.getElementById("galleryContainer").innerHTML = PROFILE_DATA.photos
@@ -1482,49 +1782,14 @@
           .join("");
       }
 
-      // FM27 Primary Navigation Tab Filtering
-      const tabs = document.querySelectorAll(".fm-tab");
-      const tiles = document.querySelectorAll(".fm-tile");
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          tabs.forEach((t) => t.classList.remove("active"));
-          tab.classList.add("active");
-          const view = tab.dataset.view;
-          tiles.forEach((tile) => {
-            if (tile.id === "galleryTile" && PROFILE_DATA.photos.length === 0) return;
-            const show = view === "all" || tile.dataset.group === view;
-            tile.classList.toggle("hidden-tile", !show);
-          });
-        });
-      });
+      document.querySelectorAll(".fm-tab").forEach((tab) =>
+        tab.addEventListener("click", () => switchView(tab.dataset.tab))
+      );
 
-      // FM27 Pop-out Detail Card Modal
-      const backdrop = document.getElementById("cardModalBackdrop");
-      const modalTitle = document.getElementById("modalTitle");
-      const modalBody = document.getElementById("modalBody");
-      const closeModal = () => backdrop.classList.remove("open");
+      document.querySelectorAll("[data-switch]").forEach((el) =>
+        el.addEventListener("click", () => switchView(el.dataset.switch))
+      );
 
-      document.querySelectorAll("[data-modal]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const tile = btn.closest(".fm-tile");
-          modalTitle.textContent = tile.querySelector(".tile-title").textContent;
-          modalBody.innerHTML = tile.querySelector(".tile-body").innerHTML;
-          modalBody.querySelectorAll("[data-copy]").forEach((cBtn) =>
-            cBtn.addEventListener("click", () => copyText(cBtn.dataset.copy, cBtn))
-          );
-          backdrop.classList.add("open");
-        });
-      });
-
-      document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) closeModal();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeModal();
-      });
-
-      // Theme Toggle & Print PDF
       const themeToggle = document.getElementById("themeToggle");
       themeToggle.addEventListener("click", () => {
         const root = document.documentElement;
