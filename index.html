@@ -3,41 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Arphaxad Nyakundi — BSc. Telecommunication & Information Engineering, Legal Transcriber, Curriculum Vitae & Handles." />
-  <title>Arphaxad Nyakundi | Profile &amp; CV Portal</title>
+  <meta name="description" content="Arphaxad Nyakundi — BSc. Telecommunication & Information Engineering Undergraduate, Legal Transcriber, Curriculum Vitae & Direct Channels." />
+
+  <!-- Rich Social Link Preview (Open Graph & X Card) -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Arphaxad Nyakundi | Telecommunication Engineering & CV" />
+  <meta property="og:description" content="BSc. Telecommunication & Information Engineering at DeKUT. Experienced in Legal Transcription, Technical Documentation, and Operations." />
+  <meta property="og:url" content="https://thearphaxads.github.io/portfolio/" />
+  <meta property="og:image" content="https://thearphaxads.github.io/portfolio/assets/profile.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Arphaxad Nyakundi | Profile & CV" />
+  <meta name="twitter:description" content="BSc. Telecommunication & Information Engineering | Legal Transcription | Curriculum Vitae" />
+
+  <!-- Custom AN Browser Tab Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%239d7bff'/%3E%3Cstop offset='100%25' stop-color='%2300d4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='800' font-size='26' fill='%23070910'%3EAN%3C/text%3E%3C/svg%3E" />
+
+  <title>Arphaxad Nyakundi | Executive Profile &amp; CV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* =====================================================================
-       RESPONSIVE DESIGN SYSTEM TOKENS
+       DESIGN SYSTEM TOKENS
        ===================================================================== */
     :root {
       --bg: #070910;
-      --bg-panel: rgba(15, 19, 32, 0.88);
-      --bg-tile: rgba(19, 25, 42, 0.8);
-      --bg-tile-hover: rgba(25, 33, 55, 0.9);
-      --bg-sub: rgba(11, 14, 24, 0.76);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
+      --bg-panel: rgba(14, 18, 31, 0.88);
+      --bg-tile: rgba(18, 24, 41, 0.82);
+      --bg-tile-hover: rgba(24, 32, 54, 0.95);
+      --bg-sub: rgba(10, 13, 23, 0.78);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.2);
       --text: #f8fafc;
       --text-sec: #cbd5e1;
       --text-muted: #8b98b0;
 
-      /* Tile Accent Colors */
+      /* Accent Colors */
       --cyan: #00d4ff;
-      --cyan-bg: rgba(0, 212, 255, 0.12);
+      --cyan-bg: rgba(0, 212, 255, 0.14);
       --purple: #9d7bff;
-      --purple-bg: rgba(157, 123, 255, 0.13);
+      --purple-bg: rgba(157, 123, 255, 0.14);
       --emerald: #10b981;
-      --emerald-bg: rgba(16, 185, 129, 0.13);
+      --emerald-bg: rgba(16, 185, 129, 0.14);
       --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.13);
+      --amber-bg: rgba(245, 158, 11, 0.14);
       --rose: #f43f5e;
-      --rose-bg: rgba(244, 63, 94, 0.13);
+      --rose-bg: rgba(244, 63, 94, 0.14);
 
-      --shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.7);
-      --radius: 13px;
+      --shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.72);
+      --radius: 20px;
+      --radius-inner: 13px;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
@@ -46,24 +61,24 @@
       --bg: #edf2f8;
       --bg-panel: rgba(255, 255, 255, 0.9);
       --bg-tile: rgba(255, 255, 255, 0.86);
-      --bg-tile-hover: rgba(255, 255, 255, 0.98);
+      --bg-tile-hover: rgba(255, 255, 255, 0.99);
       --bg-sub: rgba(241, 245, 249, 0.88);
-      --border: rgba(15, 23, 42, 0.1);
-      --border-strong: rgba(15, 23, 42, 0.18);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.2);
       --text: #0f172a;
       --text-sec: #334155;
       --text-muted: #64748b;
       --cyan: #0284c7;
-      --cyan-bg: rgba(2, 132, 199, 0.1);
+      --cyan-bg: rgba(2, 132, 199, 0.11);
       --purple: #6d28d9;
-      --purple-bg: rgba(109, 40, 217, 0.1);
+      --purple-bg: rgba(109, 40, 217, 0.11);
       --emerald: #059669;
-      --emerald-bg: rgba(5, 150, 105, 0.1);
+      --emerald-bg: rgba(5, 150, 105, 0.11);
       --amber: #d97706;
-      --amber-bg: rgba(217, 119, 6, 0.1);
+      --amber-bg: rgba(217, 119, 6, 0.11);
       --rose: #e11d48;
-      --rose-bg: rgba(225, 29, 72, 0.1);
-      --shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.1);
+      --rose-bg: rgba(225, 29, 72, 0.11);
+      --shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.11);
     }
 
     *, *::before, *::after {
@@ -101,7 +116,7 @@
     }
 
     /* =====================================================================
-       INTERACTIVE CANVAS BACKGROUND
+       INTERACTIVE SIGNAL-NETWORK BACKGROUND
        ===================================================================== */
     #netCanvas {
       position: fixed;
@@ -113,17 +128,17 @@
     }
 
     /* =====================================================================
-       PRIMARY NAVIGATION & BOOKMARKS BAR (Responsive Two-Tier Mobile Layout)
+       TOP NAVIGATION & QUICK CONNECT BAR
        ===================================================================== */
     .fm-chrome {
       position: sticky;
       top: 0;
       z-index: 50;
       background: var(--bg-panel);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 4px 22px rgba(0, 0, 0, 0.22);
     }
 
     .fm-primary-bar {
@@ -140,20 +155,20 @@
     .fm-brand {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.65rem;
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .fm-crest {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--purple), var(--cyan));
       color: #070910;
       font-family: var(--font-mono);
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -174,9 +189,9 @@
 
     .fm-brand-sub {
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       color: var(--cyan);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
     }
 
     .fm-nav-tabs {
@@ -197,11 +212,11 @@
       color: var(--text-muted);
       font-size: 0.8rem;
       font-weight: 600;
-      padding: 0.46rem 0.85rem;
-      border-radius: 8px;
+      padding: 0.46rem 0.9rem;
+      border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.18s ease;
+      transition: all 0.2s ease;
     }
 
     .fm-tab:hover {
@@ -218,14 +233,14 @@
     .fm-actions {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.5rem;
       flex-shrink: 0;
     }
 
     .fm-btn {
       min-height: 36px;
-      padding: 0.42rem 0.82rem;
-      border-radius: 8px;
+      padding: 0.42rem 0.88rem;
+      border-radius: 10px;
       border: 1px solid var(--border-strong);
       background: var(--bg-sub);
       color: var(--text-sec);
@@ -233,12 +248,13 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.18s ease;
+      transition: all 0.2s ease;
     }
 
     .fm-btn:hover {
       border-color: var(--cyan);
       color: var(--cyan);
+      transform: translateY(-1px);
     }
 
     .fm-btn.accent {
@@ -249,17 +265,18 @@
     }
 
     .fm-btn.accent:hover {
-      opacity: 0.9;
+      opacity: 0.92;
+      color: #060911;
     }
 
-    /* Secondary Bookmarks Strip */
+    /* Quick Connect Bar */
     .fm-bookmarks-bar {
       max-width: 1260px;
       margin: 0 auto;
-      padding: 0.42rem 1.25rem;
+      padding: 0.44rem 1.25rem;
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.48rem;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -270,9 +287,9 @@
 
     .bookmark-label {
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--text-muted);
       margin-right: 0.25rem;
       white-space: nowrap;
@@ -282,58 +299,64 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.28rem 0.65rem;
-      border-radius: 6px;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
       background: var(--bg-sub);
       border: 1px solid var(--border);
       font-size: 0.73rem;
       font-weight: 500;
       color: var(--text-sec);
       white-space: nowrap;
-      transition: all 0.18s ease;
+      transition: all 0.2s ease;
     }
 
     .bookmark-chip:hover {
       border-color: var(--cyan);
       color: var(--cyan);
+      background: var(--cyan-bg);
     }
 
     /* =====================================================================
-       PORTAL WORKSPACE & PROFILE BANNER
+       PORTAL WORKSPACE & PROFILE HEADER
        ===================================================================== */
     .portal {
       max-width: 1260px;
-      margin: clamp(0.9rem, 2.5vw, 1.5rem) auto 3.5rem;
+      margin: clamp(0.95rem, 2.5vw, 1.5rem) auto 4rem;
       padding: 0 clamp(0.75rem, 2.5vw, 1.25rem);
       display: grid;
-      gap: clamp(0.85rem, 2vw, 1.25rem);
+      gap: clamp(0.9rem, 2vw, 1.3rem);
     }
 
     .profile-banner {
       background: var(--bg-tile);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-top: 3px solid var(--cyan);
       border-radius: var(--radius);
-      padding: clamp(1rem, 2.5vw, 1.45rem);
+      padding: clamp(1.1rem, 2.5vw, 1.5rem);
       box-shadow: var(--shadow);
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
       gap: 1.35rem;
       align-items: center;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .profile-banner:hover {
+      border-color: rgba(0, 212, 255, 0.45);
     }
 
     .portrait-hex {
-      width: 90px;
-      height: 90px;
-      border-radius: 14px;
+      width: 94px;
+      height: 94px;
+      border-radius: 18px;
       overflow: hidden;
       border: 2px solid var(--cyan);
       background: var(--bg-sub);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 24px var(--cyan-bg);
+      box-shadow: 0 0 26px var(--cyan-bg);
       flex-shrink: 0;
     }
 
@@ -345,7 +368,7 @@
 
     .portrait-initials {
       font-family: var(--font-mono);
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       font-weight: 800;
       color: var(--cyan);
     }
@@ -355,17 +378,17 @@
     }
 
     .profile-identity h1 {
-      font-size: clamp(1.32rem, 3vw, 2.05rem);
+      font-size: clamp(1.35rem, 3vw, 2.08rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       line-height: 1.18;
     }
 
     .profile-subtitle {
       color: var(--cyan);
-      font-size: clamp(0.82rem, 1.8vw, 0.92rem);
+      font-size: clamp(0.83rem, 1.8vw, 0.93rem);
       font-weight: 600;
-      margin: 0.25rem 0 0.75rem;
+      margin: 0.25rem 0 0.8rem;
     }
 
     .vitals-strip {
@@ -377,15 +400,15 @@
     .vital-box {
       background: var(--bg-sub);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 0.34rem 0.68rem;
+      border-radius: 10px;
+      padding: 0.36rem 0.72rem;
       font-size: 0.75rem;
       min-width: 0;
     }
 
     .vital-box span {
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       color: var(--text-muted);
       text-transform: uppercase;
       margin-right: 0.32rem;
@@ -400,7 +423,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 0.6rem;
+      gap: 0.65rem;
     }
 
     .status-indicator {
@@ -412,8 +435,8 @@
       font-weight: 600;
       color: var(--emerald);
       background: var(--emerald-bg);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 0.3rem 0.72rem;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      padding: 0.32rem 0.78rem;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -434,26 +457,20 @@
     }
 
     /* =====================================================================
-       VIEW PANELS & 12-COLUMN TILE GRID
+       DYNAMIC INTERACTIVE TILES (Conspicuous Hover & Cursor Spotlight)
        ===================================================================== */
     .view-panel {
       display: none;
-      animation: fadePanel 0.22s ease;
     }
 
     .view-panel.active-view {
       display: block;
     }
 
-    @keyframes fadePanel {
-      from { opacity: 0; transform: translateY(5px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
     .tile-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: clamp(0.85rem, 2vw, 1.15rem);
+      gap: clamp(0.9rem, 2vw, 1.2rem);
     }
 
     .span-12 { grid-column: span 12; }
@@ -462,36 +479,101 @@
     .span-5  { grid-column: span 5; }
     .span-4  { grid-column: span 4; }
 
+    /* Tone Variables for Dynamic Hover Highlight */
+    .tone-cyan    { --tile-accent: var(--cyan);    --tile-glow: rgba(0, 212, 255, 0.18);   --tile-shadow: rgba(0, 212, 255, 0.24); }
+    .tone-purple  { --tile-accent: var(--purple);  --tile-glow: rgba(157, 123, 255, 0.18); --tile-shadow: rgba(157, 123, 255, 0.24); }
+    .tone-emerald { --tile-accent: var(--emerald); --tile-glow: rgba(16, 185, 129, 0.18);  --tile-shadow: rgba(16, 185, 129, 0.24); }
+    .tone-amber   { --tile-accent: var(--amber);   --tile-glow: rgba(245, 158, 11, 0.18);  --tile-shadow: rgba(245, 158, 11, 0.24); }
+    .tone-rose    { --tile-accent: var(--rose);    --tile-glow: rgba(244, 63, 94, 0.18);   --tile-shadow: rgba(244, 63, 94, 0.24); }
+
     .fm-tile {
+      position: relative;
       min-width: 0;
       background: var(--bg-tile);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--border);
+      border-top: 3px solid var(--tile-accent);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        box-shadow 0.28s ease,
+        background-color 0.25s ease,
+        opacity 0.28s ease;
     }
 
-    .fm-tile:hover {
-      background: var(--bg-tile-hover);
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
+    .view-panel.active-view .fm-tile {
+      animation: tileReveal 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .view-panel.active-view .fm-tile:nth-child(2) { animation-delay: 0.05s; }
+    .view-panel.active-view .fm-tile:nth-child(3) { animation-delay: 0.1s; }
+    .view-panel.active-view .fm-tile:nth-child(4) { animation-delay: 0.15s; }
+    .view-panel.active-view .fm-tile:nth-child(5) { animation-delay: 0.2s; }
+
+    @keyframes tileReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Interactive Cursor Sheen Inside Every Tile */
+    .fm-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--tx, 50%) var(--ty, 50%),
+        var(--tile-glow),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    /* Conspicuous Hover Highlight on Desktop / Pointer Devices */
+    @media (hover: hover) {
+      .tile-grid:hover .fm-tile:not(:hover) {
+        opacity: 0.72;
+      }
+
+      .fm-tile:hover {
+        opacity: 1 !important;
+        background: var(--bg-tile-hover);
+        border-color: var(--tile-accent);
+        transform: translateY(-5px) scale(1.008);
+        box-shadow:
+          0 20px 42px -12px rgba(0, 0, 0, 0.75),
+          0 0 0 1px var(--tile-accent),
+          0 0 28px -4px var(--tile-shadow);
+        z-index: 4;
+      }
+
+      .fm-tile:hover::after {
+        opacity: 1;
+      }
+
+      .fm-tile:hover .tile-action-link {
+        transform: translateX(3px);
+      }
     }
 
     .gateway-tile {
       cursor: pointer;
     }
 
-    .gateway-tile:hover {
-      border-color: var(--cyan);
-    }
-
     .tile-header {
-      padding: 0.72rem 1.05rem;
+      padding: 0.78rem 1.15rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -503,28 +585,18 @@
     .tile-header-left {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.6rem;
       min-width: 0;
     }
 
     .tile-pip {
       width: 9px;
       height: 9px;
-      border-radius: 2px;
+      border-radius: 50%;
+      background: var(--tile-accent);
+      box-shadow: 0 0 10px var(--tile-accent);
       flex-shrink: 0;
     }
-
-    .tone-cyan .tile-pip    { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
-    .tone-purple .tile-pip  { background: var(--purple); box-shadow: 0 0 8px var(--purple); }
-    .tone-emerald .tile-pip { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
-    .tone-amber .tile-pip   { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
-    .tone-rose .tile-pip    { background: var(--rose); box-shadow: 0 0 8px var(--rose); }
-
-    .tone-cyan    { border-top: 3px solid var(--cyan); }
-    .tone-purple  { border-top: 3px solid var(--purple); }
-    .tone-emerald { border-top: 3px solid var(--emerald); }
-    .tone-amber   { border-top: 3px solid var(--amber); }
-    .tone-rose    { border-top: 3px solid var(--rose); }
 
     .tile-title {
       font-family: var(--font-mono);
@@ -540,82 +612,84 @@
 
     .tile-action-link {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--cyan);
+      font-size: 0.71rem;
+      color: var(--tile-accent);
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
+      transition: transform 0.2s ease;
     }
 
     .tile-body {
-      padding: clamp(0.95rem, 2vw, 1.2rem);
+      padding: clamp(1rem, 2.2vw, 1.3rem);
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.9rem;
       min-width: 0;
     }
 
     /* Summary & Gateway Styles */
     .summary-copy {
-      font-size: 0.9rem;
+      font-size: 0.91rem;
       color: var(--text-sec);
-      line-height: 1.65;
+      line-height: 1.66;
     }
 
     .highlight-trio {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.6rem;
+      gap: 0.65rem;
       margin-top: auto;
     }
 
     .mini-stat {
       background: var(--bg-sub);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.62rem 0.72rem;
+      border-radius: var(--radius-inner);
+      padding: 0.68rem 0.78rem;
       min-width: 0;
     }
 
     .mini-stat small {
       display: block;
       font-family: var(--font-mono);
-      font-size: 0.64rem;
+      font-size: 0.63rem;
       text-transform: uppercase;
       color: var(--text-muted);
     }
 
     .mini-stat strong {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       color: var(--cyan);
-      margin-top: 0.15rem;
+      margin-top: 0.16rem;
     }
 
     .gateway-headline {
-      font-size: 1rem;
+      font-size: 1.03rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .gateway-sub {
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
+      line-height: 1.55;
     }
 
     .gateway-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.42rem;
       margin-top: auto;
     }
 
     .gateway-tags span {
       font-family: var(--font-mono);
       font-size: 0.68rem;
-      padding: 0.22rem 0.52rem;
-      border-radius: 5px;
+      padding: 0.24rem 0.6rem;
+      border-radius: 8px;
       background: var(--bg-sub);
       border: 1px solid var(--border);
       color: var(--text-sec);
@@ -625,7 +699,7 @@
     .handle-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.55rem;
+      gap: 0.6rem;
     }
 
     .handle-grid.wide {
@@ -634,22 +708,22 @@
 
     .handle-tile {
       min-width: 0;
-      min-height: 48px;
+      min-height: 50px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.6rem 0.78rem;
-      border-radius: 9px;
+      padding: 0.62rem 0.82rem;
+      border-radius: var(--radius-inner);
       background: var(--bg-sub);
       border: 1px solid var(--border);
       font-size: 0.79rem;
-      transition: all 0.18s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
     }
 
     .handle-tile:hover {
       border-color: var(--rose);
-      transform: translateX(2px);
+      transform: translateX(3px);
     }
 
     .handle-info {
@@ -681,22 +755,23 @@
       color: var(--cyan);
       font-family: var(--font-mono);
       font-size: 0.66rem;
-      padding: 0.22rem 0.52rem;
-      border-radius: 5px;
+      padding: 0.22rem 0.56rem;
+      border-radius: 8px;
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .copy-tag:hover {
       border-color: var(--cyan);
+      background: var(--cyan-bg);
     }
 
     /* Detailed Timeline Rows */
     .data-row {
       background: var(--bg-sub);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 0.88rem 0.98rem;
+      border-radius: var(--radius-inner);
+      padding: 0.92rem 1.05rem;
     }
 
     .row-top {
@@ -708,7 +783,7 @@
     }
 
     .row-title {
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -716,8 +791,8 @@
     .row-date {
       font-family: var(--font-mono);
       font-size: 0.7rem;
-      padding: 0.16rem 0.5rem;
-      border-radius: 5px;
+      padding: 0.18rem 0.56rem;
+      border-radius: 7px;
       background: var(--emerald-bg);
       color: var(--emerald);
       font-weight: 600;
@@ -729,30 +804,30 @@
     }
 
     .row-org {
-      font-size: 0.81rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-muted);
-      margin-top: 0.18rem;
+      margin-top: 0.2rem;
     }
 
     .grade-pill {
       display: inline-block;
-      margin-top: 0.45rem;
+      margin-top: 0.48rem;
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 600;
       color: var(--cyan);
       background: var(--cyan-bg);
-      padding: 0.2rem 0.55rem;
-      border-radius: 5px;
+      padding: 0.22rem 0.6rem;
+      border-radius: 7px;
     }
 
     .bullet-list {
       list-style: none;
-      margin-top: 0.52rem;
+      margin-top: 0.55rem;
       display: grid;
-      gap: 0.32rem;
-      font-size: 0.82rem;
+      gap: 0.34rem;
+      font-size: 0.83rem;
       color: var(--text-sec);
     }
 
@@ -777,12 +852,12 @@
     .lang-tile {
       background: var(--bg-sub);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.6rem 0.85rem;
+      border-radius: var(--radius-inner);
+      padding: 0.65rem 0.9rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       font-weight: 600;
     }
 
@@ -791,22 +866,22 @@
       font-size: 0.7rem;
       color: var(--purple);
       background: var(--purple-bg);
-      padding: 0.16rem 0.48rem;
-      border-radius: 4px;
+      padding: 0.18rem 0.52rem;
+      border-radius: 6px;
     }
 
     /* Career Strengths */
     .strengths-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.68rem;
+      gap: 0.72rem;
     }
 
     .attr-card {
       background: var(--bg-sub);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 0.82rem 0.92rem;
+      border-radius: var(--radius-inner);
+      padding: 0.88rem 0.98rem;
     }
 
     .attr-head {
@@ -814,11 +889,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.4rem;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.36rem;
     }
 
     .attr-head h3 {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -829,36 +904,36 @@
       font-weight: 700;
       color: var(--amber);
       background: var(--amber-bg);
-      padding: 0.14rem 0.45rem;
-      border-radius: 4px;
+      padding: 0.16rem 0.48rem;
+      border-radius: 6px;
       flex-shrink: 0;
     }
 
     .attr-card p {
-      font-size: 0.79rem;
+      font-size: 0.8rem;
       color: var(--text-sec);
-      line-height: 1.5;
+      line-height: 1.52;
     }
 
     /* Core Skills Bars */
     .skill-bars {
       display: grid;
-      gap: 0.58rem;
+      gap: 0.6rem;
     }
 
     .skill-row {
       background: var(--bg-sub);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.58rem 0.8rem;
+      border-radius: var(--radius-inner);
+      padding: 0.62rem 0.85rem;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 88px;
+      grid-template-columns: minmax(0, 1fr) 90px;
       align-items: center;
       gap: 0.75rem;
     }
 
     .skill-name {
-      font-size: 0.81rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text);
     }
@@ -880,7 +955,7 @@
       background: linear-gradient(90deg, var(--purple), var(--cyan));
     }
 
-    /* Photo Gallery */
+    /* Selected Gallery */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -890,19 +965,19 @@
     .photo-card {
       background: var(--bg-sub);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: var(--radius-inner);
       overflow: hidden;
     }
 
     .photo-card img {
       width: 100%;
-      height: 180px;
+      height: 185px;
       object-fit: cover;
       display: block;
     }
 
     .photo-card figcaption {
-      padding: 0.6rem 0.8rem;
+      padding: 0.65rem 0.85rem;
       font-size: 0.8rem;
       color: var(--text-sec);
     }
@@ -959,13 +1034,13 @@
 
       .fm-btn {
         min-height: 38px;
-        padding: 0.4rem 0.68rem;
+        padding: 0.42rem 0.72rem;
         font-size: 0.74rem;
       }
 
       .fm-tab {
         min-height: 38px;
-        padding: 0.45rem 0.78rem;
+        padding: 0.45rem 0.8rem;
         font-size: 0.78rem;
       }
 
@@ -978,7 +1053,7 @@
       .portrait-hex {
         width: 68px;
         height: 68px;
-        border-radius: 12px;
+        border-radius: 15px;
       }
 
       .portrait-initials {
@@ -998,7 +1073,7 @@
       }
 
       .vital-box {
-        padding: 0.42rem 0.6rem;
+        padding: 0.44rem 0.65rem;
       }
 
       .vital-box span {
@@ -1035,15 +1110,8 @@
       .lang-strip {
         grid-template-columns: 1fr;
       }
-
-      .fm-tile:hover {
-        transform: none;
-      }
     }
 
-    /* =====================================================================
-       SMALL PHONE BREAKPOINT (<= 380px)
-       ===================================================================== */
     @media (max-width: 380px) {
       .vitals-strip {
         grid-template-columns: 1fr;
@@ -1054,48 +1122,14 @@
         gap: 0.4rem;
       }
     }
-
-    /* Print / Save Full CV as PDF (Automatically reveals all detail sections) */
-    @media print {
-      #netCanvas, .no-print, .fm-chrome, .copy-tag, #view-home {
-        display: none !important;
-      }
-
-      body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-      }
-
-      .portal {
-        margin: 0;
-        padding: 0;
-        gap: 0.85rem;
-      }
-
-      .view-panel.print-include {
-        display: block !important;
-      }
-
-      .profile-banner, .fm-tile, .data-row, .attr-card, .skill-row, .handle-tile {
-        background: #ffffff !important;
-        backdrop-filter: none !important;
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
-        break-inside: avoid;
-      }
-
-      .span-7, .span-6, .span-5 {
-        grid-column: span 6;
-      }
-    }
   </style>
 </head>
 <body>
   <!-- Interactive Signal-Network Background -->
   <canvas id="netCanvas" aria-hidden="true"></canvas>
 
-  <!-- Primary Navigation & Bookmarks Bar -->
-  <header class="fm-chrome no-print">
+  <!-- Primary Navigation & Quick Connect Bar -->
+  <header class="fm-chrome">
     <div class="fm-primary-bar">
       <div class="fm-brand" data-switch="home">
         <div class="fm-crest">AN</div>
@@ -1105,22 +1139,23 @@
         </div>
       </div>
 
-      <nav class="fm-nav-tabs" aria-label="Portal sections">
-        <button class="fm-tab active" data-tab="home">Home</button>
+      <nav class="fm-nav-tabs" aria-label="Profile sections">
+        <button class="fm-tab active" data-tab="home">Overview</button>
         <button class="fm-tab" data-tab="career">Career &amp; Education</button>
         <button class="fm-tab" data-tab="attributes">Strengths &amp; Skills</button>
         <button class="fm-tab" data-tab="network">Contacts &amp; Handles</button>
       </nav>
 
       <div class="fm-actions">
-        <button type="button" class="fm-btn" id="themeToggle">Light Skin</button>
-        <button type="button" class="fm-btn accent" id="printBtn">Save PDF</button>
+        <button type="button" class="fm-btn" id="themeToggle">Light Theme</button>
+        <button type="button" class="fm-btn accent" id="shareProfileBtn">Share Profile</button>
       </div>
     </div>
 
     <div class="fm-bookmarks-bar">
-      <span class="bookmark-label">Links:</span>
+      <span class="bookmark-label">Quick Connect:</span>
       <a href="mailto:arphaxadnyakundi@gmail.com" class="bookmark-chip">Email</a>
+      <a href="https://wa.me/254795672360" target="_blank" rel="noopener" class="bookmark-chip">WhatsApp &nearr;</a>
       <a href="tel:+254795672360" class="bookmark-chip">+254 795 672 360</a>
       <a href="https://www.linkedin.com/in/arphaxad-nyakundi-387b961b2/" target="_blank" rel="noopener" class="bookmark-chip">LinkedIn &nearr;</a>
       <a href="https://x.com/Arpha_2" target="_blank" rel="noopener" class="bookmark-chip">X (@Arpha_2) &nearr;</a>
@@ -1130,7 +1165,7 @@
   </header>
 
   <main class="portal">
-    <!-- Persistent Profile Header Banner -->
+    <!-- Persistent Profile Header -->
     <section class="profile-banner">
       <div class="portrait-hex">
         <img
@@ -1148,62 +1183,62 @@
       </div>
 
       <div class="vitals-strip">
-        <div class="vital-box"><span>Base</span><strong id="cfg-location">Nyeri, Kenya</strong></div>
+        <div class="vital-box"><span>Location</span><strong id="cfg-location">Nyeri, Kenya</strong></div>
+        <div class="vital-box"><span>Local Time</span><strong id="liveEatClock">EAT (UTC+3)</strong></div>
         <div class="vital-box"><span>Institution</span><strong>DeKUT</strong></div>
-        <div class="vital-box"><span>KCSE</span><strong>B+ (75/84 pts)</strong></div>
         <div class="vital-box"><span>Languages</span><strong>English &amp; Kiswahili</strong></div>
       </div>
 
-      <div class="banner-right no-print">
-        <span class="status-indicator" id="cfg-status">Open to Opportunities</span>
+      <div class="banner-right">
+        <span class="status-indicator" id="cfg-status">Available for Opportunities</span>
         <div class="quick-copy-row">
           <button type="button" class="fm-btn" id="copyEmailTop">Copy Email</button>
-          <button type="button" class="fm-btn" id="copyPhoneTop">Copy Phone</button>
+          <button type="button" class="fm-btn" id="saveContactBtn">Save Contact</button>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         VIEW 1: CLEAN HOME OVERVIEW
+         VIEW 1: EXECUTIVE OVERVIEW
          =================================================================== -->
     <section class="view-panel active-view" id="view-home">
       <div class="tile-grid">
-        <!-- Short Intro Tile -->
+        <!-- Executive Summary Tile -->
         <article class="fm-tile tone-cyan span-7">
           <div class="tile-header">
             <div class="tile-header-left">
               <span class="tile-pip"></span>
-              <h2 class="tile-title">At a Glance</h2>
+              <h2 class="tile-title">Executive Summary</h2>
             </div>
-            <button type="button" class="tile-action-link" style="background:none;border:none;cursor:pointer;" data-switch="career">Full Statement &rarr;</button>
+            <button type="button" class="tile-action-link" style="background:none;border:none;cursor:pointer;" data-switch="career">Full Profile &rarr;</button>
           </div>
           <div class="tile-body">
             <p class="summary-copy" id="cfg-shortIntro"></p>
             <div class="highlight-trio">
               <div class="mini-stat">
-                <small>Academic Track</small>
-                <strong>BSc. Telecom &amp; Info Eng</strong>
+                <small>Academic Discipline</small>
+                <strong>Telecom &amp; Info Eng</strong>
               </div>
               <div class="mini-stat">
-                <small>Experience</small>
+                <small>Industry Background</small>
                 <strong>Transcription &amp; Operations</strong>
               </div>
               <div class="mini-stat">
                 <small>Core Standard</small>
-                <strong>Precision &amp; Confidentiality</strong>
+                <strong>Precision &amp; Integrity</strong>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- Quick Contacts Tile -->
+        <!-- Direct Channels Tile -->
         <article class="fm-tile tone-rose span-5">
           <div class="tile-header">
             <div class="tile-header-left">
               <span class="tile-pip"></span>
-              <h2 class="tile-title">Direct Handles</h2>
+              <h2 class="tile-title">Direct Channels</h2>
             </div>
-            <button type="button" class="tile-action-link" style="background:none;border:none;cursor:pointer;" data-switch="network">All Links &rarr;</button>
+            <button type="button" class="tile-action-link" style="background:none;border:none;cursor:pointer;" data-switch="network">All Channels &rarr;</button>
           </div>
           <div class="tile-body">
             <div class="handle-grid" id="homeHandlesContainer"></div>
@@ -1217,11 +1252,11 @@
               <span class="tile-pip"></span>
               <h2 class="tile-title">Career &amp; Education</h2>
             </div>
-            <span class="tile-action-link">Explore &rarr;</span>
+            <span class="tile-action-link">View Details &rarr;</span>
           </div>
           <div class="tile-body">
-            <h3 class="gateway-headline">DeKUT Engineering &amp; Industry Roles</h3>
-            <p class="gateway-sub">View full timeline across Telecommunication Engineering, Legal Transcription, and Operations.</p>
+            <h3 class="gateway-headline">Academic &amp; Professional History</h3>
+            <p class="gateway-sub">Review my Telecommunication Engineering studies at DeKUT, legal transcription role, and operational management.</p>
             <div class="gateway-tags">
               <span>DeKUT (2024–Date)</span>
               <span>TranscribeMe</span>
@@ -1237,11 +1272,11 @@
               <span class="tile-pip"></span>
               <h2 class="tile-title">Strengths &amp; Skills</h2>
             </div>
-            <span class="tile-action-link">Explore &rarr;</span>
+            <span class="tile-action-link">View Details &rarr;</span>
           </div>
           <div class="tile-body">
-            <h3 class="gateway-headline">6 Career Strengths &amp; 8 Core Skills</h3>
-            <p class="gateway-sub">Inspect detailed analytical, documentation, transcription, and verification proficiencies.</p>
+            <h3 class="gateway-headline">Core Competencies &amp; Proficiencies</h3>
+            <p class="gateway-sub">Inspect analytical problem-solving strengths, legal transcription accuracy, and documentation standards.</p>
             <div class="gateway-tags">
               <span>Problem-Solving</span>
               <span>Data Accuracy</span>
@@ -1250,22 +1285,22 @@
           </div>
         </article>
 
-        <!-- Gateway 3: Contacts & Media -->
+        <!-- Gateway 3: Contacts & Gallery -->
         <article class="fm-tile tone-purple span-4 gateway-tile" data-switch="network">
           <div class="tile-header">
             <div class="tile-header-left">
               <span class="tile-pip"></span>
-              <h2 class="tile-title">Contacts &amp; Gallery</h2>
+              <h2 class="tile-title">Contacts &amp; Handles</h2>
             </div>
-            <span class="tile-action-link">Open &rarr;</span>
+            <span class="tile-action-link">Connect &rarr;</span>
           </div>
           <div class="tile-body">
-            <h3 class="gateway-headline">Connect &amp; Download CV</h3>
-            <p class="gateway-sub">Access direct phone, email, LinkedIn, X, Instagram, GitHub, and media highlights.</p>
+            <h3 class="gateway-headline">Direct Communication &amp; Socials</h3>
+            <p class="gateway-sub">Reach out via WhatsApp, email, phone, LinkedIn, X, Instagram, or GitHub.</p>
             <div class="gateway-tags">
+              <span>WhatsApp</span>
               <span>LinkedIn</span>
               <span>X (@Arpha_2)</span>
-              <span>Instagram</span>
             </div>
           </div>
         </article>
@@ -1275,7 +1310,7 @@
     <!-- ===================================================================
          VIEW 2: CAREER & EDUCATION
          =================================================================== -->
-    <section class="view-panel print-include" id="view-career">
+    <section class="view-panel" id="view-career">
       <div class="tile-grid">
         <article class="fm-tile tone-cyan span-12">
           <div class="tile-header">
@@ -1293,7 +1328,7 @@
           <div class="tile-header">
             <div class="tile-header-left">
               <span class="tile-pip"></span>
-              <h2 class="tile-title">Experience History</h2>
+              <h2 class="tile-title">Professional Experience</h2>
             </div>
           </div>
           <div class="tile-body" id="experienceContainer"></div>
@@ -1303,7 +1338,7 @@
           <div class="tile-header">
             <div class="tile-header-left">
               <span class="tile-pip"></span>
-              <h2 class="tile-title">Education &amp; Languages</h2>
+              <h2 class="tile-title">Academic Qualifications &amp; Languages</h2>
             </div>
           </div>
           <div class="tile-body">
@@ -1317,7 +1352,7 @@
     <!-- ===================================================================
          VIEW 3: STRENGTHS & SKILLS
          =================================================================== -->
-    <section class="view-panel print-include" id="view-attributes">
+    <section class="view-panel" id="view-attributes">
       <div class="tile-grid">
         <article class="fm-tile tone-amber span-7">
           <div class="tile-header">
@@ -1335,7 +1370,7 @@
           <div class="tile-header">
             <div class="tile-header-left">
               <span class="tile-pip"></span>
-              <h2 class="tile-title">Key Skills &amp; Proficiencies</h2>
+              <h2 class="tile-title">Technical &amp; Operational Skills</h2>
             </div>
           </div>
           <div class="tile-body">
@@ -1348,13 +1383,13 @@
     <!-- ===================================================================
          VIEW 4: CONTACTS, HANDLES & GALLERY
          =================================================================== -->
-    <section class="view-panel print-include" id="view-network">
+    <section class="view-panel" id="view-network">
       <div class="tile-grid">
         <article class="fm-tile tone-rose span-12">
           <div class="tile-header">
             <div class="tile-header-left">
               <span class="tile-pip"></span>
-              <h2 class="tile-title">Contacts &amp; Social Handles</h2>
+              <h2 class="tile-title">Direct Contacts &amp; Social Handles</h2>
             </div>
           </div>
           <div class="tile-body">
@@ -1362,11 +1397,11 @@
           </div>
         </article>
 
-        <article class="fm-tile tone-emerald span-12 no-print" id="galleryTile" style="display:none;">
+        <article class="fm-tile tone-emerald span-12" id="galleryTile" style="display:none;">
           <div class="tile-header">
             <div class="tile-header-left">
               <span class="tile-pip"></span>
-              <h2 class="tile-title">Media &amp; Highlights</h2>
+              <h2 class="tile-title">Selected Gallery</h2>
             </div>
           </div>
           <div class="tile-body">
@@ -1384,21 +1419,23 @@
     const PROFILE_DATA = {
       name: "Arphaxad Nyakundi",
       role: "BSc. Telecommunication & Information Engineering",
-      status: "Open to Opportunities",
+      status: "Available for Opportunities",
       location: "Nyeri, Kenya",
       email: "arphaxadnyakundi@gmail.com",
       phone: "+254795672360",
+      phoneDisplay: "+254 795 672 360",
       photo: "assets/profile.jpg",
 
       shortIntro:
-        "Telecommunications and Information Engineering undergraduate at DeKUT with proven experience in legal transcription and operational inventory management. Focused on precision, clear technical communication, and reliable delivery under tight deadlines.",
+        "Telecommunications and Information Engineering undergraduate at Dedan Kimathi University of Technology with proven experience in legal transcription and operational inventory management. Committed to precision, structured communication, and reliable execution under tight deadlines.",
 
       summary:
         "Motivated and detail-oriented professional with a background in Telecommunications Engineering and experience in legal transcription. Demonstrates strong analytical ability, exceptional attention to detail, and excellent written communication skills. Proven ability to manage tasks efficiently, meet tight deadlines, and maintain strict confidentiality. A results-driven and fast learner who works effectively both independently and in team environments, upholds integrity, and consistently delivers accurate, high-quality work under minimal supervision and time pressure.",
 
       handles: [
         { platform: "Email", label: "arphaxadnyakundi@gmail.com", href: "mailto:arphaxadnyakundi@gmail.com", copy: "arphaxadnyakundi@gmail.com" },
-        { platform: "Phone", label: "+254 795 672 360", href: "tel:+254795672360", copy: "+254795672360" },
+        { platform: "WhatsApp", label: "+254 795 672 360", href: "https://wa.me/254795672360" },
+        { platform: "Telephone", label: "+254 795 672 360", href: "tel:+254795672360", copy: "+254795672360" },
         { platform: "LinkedIn", label: "Arphaxad Nyakundi", href: "https://www.linkedin.com/in/arphaxad-nyakundi-387b961b2/" },
         { platform: "X (Twitter)", label: "@Arpha_2", href: "https://x.com/Arpha_2" },
         { platform: "Instagram", label: "@arpha_gichna", href: "https://www.instagram.com/arpha_gichna" },
@@ -1409,7 +1446,7 @@
         {
           title: "Bachelor of Science in Telecommunication and Information Engineering",
           org: "Dedan Kimathi University of Technology",
-          date: "July 2024 – To Date",
+          date: "July 2024 – Present",
           grade: ""
         },
         {
@@ -1435,14 +1472,14 @@
           ]
         },
         {
-          title: "On The Move Bar",
+          title: "Inventory & Operations Supervisor — On The Move Bar",
           org: "Kisii, Kenya",
           date: "January 2024 – May 2025",
           bullets: [
-            "Receiving stock and cross checking their authenticity.",
-            "Creating, updating and managing the inventory.",
-            "Managing and overlooking other staff members.",
-            "Ensuring good customer relations with the staff."
+            "Receiving stock and cross-checking their authenticity.",
+            "Creating, updating, and managing the inventory.",
+            "Managing and overseeing other staff members.",
+            "Ensuring positive customer relations alongside the team."
           ]
         }
       ],
@@ -1450,7 +1487,7 @@
       strengths: [
         {
           title: "Analytical & Technical Problem-Solving",
-          tag: "CORE",
+          tag: "ENGINEERING",
           desc: "Applies engineering principles and logical reasoning to analyze circuits, data sets, and technical challenges effectively."
         },
         {
@@ -1461,28 +1498,28 @@
         {
           title: "Technical Communication",
           tag: "REPORTING",
-          desc: "Able to present technical concepts clearly through structured reports and professional documentation."
+          desc: "Presents technical concepts clearly through structured reports and professional documentation."
         },
         {
           title: "Time Management & Discipline",
-          tag: "DELIVERY",
-          desc: "Consistently meets deadlines in academic projects and transcription tasks while maintaining quality standards."
+          tag: "EXECUTION",
+          desc: "Consistently meets deadlines in academic coursework and transcription assignments while upholding quality standards."
         },
         {
           title: "Adaptability & Continuous Learning",
-          tag: "GROWTH",
-          desc: "Quickly learns new tools and technologies, demonstrating strong commitment to professional growth."
+          tag: "AGILITY",
+          desc: "Rapidly adopts new tools and technologies, demonstrating sustained commitment to professional growth."
         },
         {
           title: "Integrity & Confidentiality",
-          tag: "ETHICS",
-          desc: "Handles sensitive legal and academic information with strict confidentiality and professionalism."
+          tag: "COMPLIANCE",
+          desc: "Handles sensitive legal and academic records with strict confidentiality and professionalism."
         }
       ],
 
       skills: [
-        { name: "Legal Transcription", level: 78 },
-        { name: "Audio-to-Text Conversion", level: 85 },
+        { name: "Legal Transcription", level: 95 },
+        { name: "Audio-to-Text Conversion", level: 95 },
         { name: "High Typing Accuracy", level: 96 },
         { name: "Time-Stamping", level: 92 },
         { name: "Proofreading & Editing", level: 94 },
@@ -1495,7 +1532,7 @@
     };
 
     // =========================================================================
-    // INTERACTIVE SIGNAL-NETWORK BACKGROUND (Responsive to Viewport & Touch)
+    // INTERACTIVE SIGNAL-NETWORK BACKGROUND
     // =========================================================================
     function initInteractiveCanvas() {
       const canvas = document.getElementById("netCanvas");
@@ -1519,7 +1556,7 @@
       resizeCanvas();
       window.addEventListener("resize", resizeCanvas);
 
-      const pointer = { x: null, y: null, radius: width < 680 ? 120 : 170 };
+      const pointer = { x: null, y: null, radius: width < 680 ? 120 : 175 };
       const pulses = [];
 
       window.addEventListener("pointermove", (e) => {
@@ -1534,13 +1571,13 @@
 
       window.addEventListener("pointerdown", (e) => {
         if (reducedMotion) return;
-        pulses.push({ x: e.clientX, y: e.clientY, r: 0, maxR: width < 680 ? 180 : 260, alpha: 0.5 });
+        pulses.push({ x: e.clientX, y: e.clientY, r: 0, maxR: width < 680 ? 180 : 260, alpha: 0.52 });
         nodes.forEach((n) => {
           const dx = n.x - e.clientX;
           const dy = n.y - e.clientY;
           const dist = Math.hypot(dx, dy);
-          if (dist > 0 && dist < 160) {
-            const force = (160 - dist) / 160;
+          if (dist > 0 && dist < 165) {
+            const force = (165 - dist) / 165;
             n.vx += (dx / dist) * force * 2.2;
             n.vy += (dy / dist) * force * 2.2;
           }
@@ -1548,8 +1585,8 @@
       }, { passive: true });
 
       const isMobile = width < 680;
-      const nodeCount = isMobile ? 28 : Math.min(68, Math.floor((width * height) / 18000));
-      const linkDist = isMobile ? 105 : 135;
+      const nodeCount = isMobile ? 28 : Math.min(70, Math.floor((width * height) / 17500));
+      const linkDist = isMobile ? 105 : 138;
 
       const nodes = Array.from({ length: nodeCount }, () => ({
         x: Math.random() * width,
@@ -1599,7 +1636,7 @@
             const dy = pointer.y - n.y;
             const dist = Math.hypot(dx, dy);
             if (dist < pointer.radius) {
-              const alpha = (1 - dist / pointer.radius) * 0.5;
+              const alpha = (1 - dist / pointer.radius) * 0.52;
               ctx.beginPath();
               ctx.moveTo(n.x, n.y);
               ctx.lineTo(pointer.x, pointer.y);
@@ -1625,7 +1662,7 @@
 
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.size, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${nodeColor}, ${isDark ? 0.62 : 0.48})`;
+          ctx.fillStyle = `rgba(${nodeColor}, ${isDark ? 0.65 : 0.48})`;
           ctx.fill();
         }
 
@@ -1636,7 +1673,43 @@
     }
 
     // =========================================================================
-    // RENDER & VIEW SWITCHING LOGIC
+    // LIVE KENYAN LOCAL TIME (EAT / UTC+3)
+    // =========================================================================
+    function startEatClock() {
+      const clockEl = document.getElementById("liveEatClock");
+      if (!clockEl) return;
+      const update = () => {
+        try {
+          const formatted = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Africa/Nairobi",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          }).format(new Date());
+          clockEl.textContent = `${formatted} EAT`;
+        } catch {
+          clockEl.textContent = "EAT (UTC+3)";
+        }
+      };
+      update();
+      setInterval(update, 30000);
+    }
+
+    // =========================================================================
+    // DYNAMIC TILE CURSOR SPOTLIGHT
+    // =========================================================================
+    function initTileHoverGlow() {
+      document.querySelectorAll(".fm-tile").forEach((tile) => {
+        tile.addEventListener("pointermove", (e) => {
+          const rect = tile.getBoundingClientRect();
+          tile.style.setProperty("--tx", `${e.clientX - rect.left}px`);
+          tile.style.setProperty("--ty", `${e.clientY - rect.top}px`);
+        }, { passive: true });
+      });
+    }
+
+    // =========================================================================
+    // RENDER, CONTACT & VIEW SWITCHING LOGIC
     // =========================================================================
     const copyText = async (text, btn) => {
       try {
@@ -1656,7 +1729,7 @@
         .map((h) => {
           const ext = h.href.startsWith("http") ? 'target="_blank" rel="noopener"' : "";
           const action = h.copy
-            ? `<button type="button" class="copy-tag no-print" data-copy="${h.copy}">Copy</button>`
+            ? `<button type="button" class="copy-tag" data-copy="${h.copy}">Copy</button>`
             : `<span style="color:var(--rose);font-size:0.75rem;">&nearr;</span>`;
           return `
             <div class="handle-tile">
@@ -1690,6 +1763,8 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       initInteractiveCanvas();
+      startEatClock();
+      initTileHoverGlow();
 
       document.getElementById("cfg-name").textContent = PROFILE_DATA.name;
       document.getElementById("cfg-role").textContent = PROFILE_DATA.role;
@@ -1699,8 +1774,55 @@
       document.getElementById("cfg-summary").textContent = PROFILE_DATA.summary;
       document.getElementById("profilePhoto").src = PROFILE_DATA.photo;
 
-      document.getElementById("copyEmailTop").addEventListener("click", (e) => copyText(PROFILE_DATA.email, e.target));
-      document.getElementById("copyPhoneTop").addEventListener("click", (e) => copyText(PROFILE_DATA.phone, e.target));
+      document.getElementById("copyEmailTop").addEventListener("click", (e) =>
+        copyText(PROFILE_DATA.email, e.target)
+      );
+
+      // Save Contact (Generates vCard directly in memory without needing uploaded files)
+      document.getElementById("saveContactBtn").addEventListener("click", (e) => {
+        const vcard = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          "N:Nyakundi;Arphaxad;;;",
+          `FN:${PROFILE_DATA.name}`,
+          `TITLE:${PROFILE_DATA.role}`,
+          `TEL;TYPE=CELL,VOICE:${PROFILE_DATA.phone}`,
+          `EMAIL;TYPE=PREF,INTERNET:${PROFILE_DATA.email}`,
+          `ADR;TYPE=HOME:;;${PROFILE_DATA.location};;;;`,
+          `URL:${window.location.href}`,
+          "END:VCARD"
+        ].join("\r\n");
+
+        const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Arphaxad_Nyakundi.vcf";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+
+        const orig = e.target.textContent;
+        e.target.textContent = "Saved!";
+        setTimeout(() => (e.target.textContent = orig), 1600);
+      });
+
+      // Share Profile Button
+      document.getElementById("shareProfileBtn").addEventListener("click", async (e) => {
+        const shareData = {
+          title: `${PROFILE_DATA.name} | Profile & CV`,
+          text: `${PROFILE_DATA.name} — ${PROFILE_DATA.role}`,
+          url: window.location.href
+        };
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+          } catch {}
+        } else {
+          copyText(window.location.href, e.target);
+        }
+      });
 
       renderHandles("homeHandlesContainer");
       renderHandles("fullHandlesContainer");
@@ -1790,15 +1912,14 @@
         el.addEventListener("click", () => switchView(el.dataset.switch))
       );
 
+      // Theme Toggle
       const themeToggle = document.getElementById("themeToggle");
       themeToggle.addEventListener("click", () => {
         const root = document.documentElement;
         const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
         root.setAttribute("data-theme", next);
-        themeToggle.textContent = next === "dark" ? "Light Skin" : "Dark Skin";
+        themeToggle.textContent = next === "dark" ? "Light Theme" : "Dark Theme";
       });
-
-      document.getElementById("printBtn").addEventListener("click", () => window.print());
     });
   </script>
 </body>
