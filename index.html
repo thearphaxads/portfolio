@@ -1,316 +1,847 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Arphaxad Nyakundi — Curriculum Vitae, Qualifications, Experience & Contact Details." />
+  <meta name="description" content="Arphaxad Nyakundi — Curriculum Vitae, Qualifications, Experience, and Contact Details." />
   <title>Arphaxad Nyakundi | Curriculum Vitae</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* =====================================================================
+       COLOR PALETTE & DESIGN TOKENS (Dark Slate Default + Crisp Light Mode)
+       ===================================================================== */
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-text: #0f172a;
+      --success: #34d399;
+      --shadow: 0 10px 30px -10px rgba(2, 6, 23, 0.5);
+      --radius: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-text: #ffffff;
+      --success: #059669;
+      --shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Utility Bar */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .topbar-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-title strong {
+      color: var(--text);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .icon-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .icon-btn.primary:hover {
+      opacity: 0.92;
+      color: var(--accent-text);
+    }
+
+    /* Main Two-Column Resume Grid */
+    .layout {
+      max-width: 1120px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    /* Left Sticky Profile Card */
+    .sidebar {
+      position: sticky;
+      top: 4.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .avatar-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent);
+      background: var(--surface-alt);
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-initials {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--success);
+      background: rgba(52, 211, 153, 0.12);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .profile-name {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .profile-role {
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-top: 0.3rem;
+    }
+
+    .meta-list {
+      list-style: none;
+      margin: 1.25rem 0;
+      padding: 1rem 0;
+      border-block: 1px solid var(--border);
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .meta-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .meta-list svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .handles-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .handle-links {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .handle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.75rem;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .handle-item:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .handle-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      overflow: hidden;
+    }
+
+    .handle-left span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-copy {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      border-radius: 5px;
+      padding: 0.15rem 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .mini-copy:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Right Main Content Column */
+    .content {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .section-header h2 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .summary-text {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Timeline Items */
+    .timeline {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 1.15rem;
+      border-left: 2px solid var(--border);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .item-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .item-date {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .item-org {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin: 0.2rem 0 0.45rem;
+    }
+
+    .item-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+    }
+
+    .skill-box h3 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    /* Optional Photo Gallery (Automatically shown when photos are added) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-card figcaption {
+      padding: 0.65rem 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* Direct Contact Bar */
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .contact-bar p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      max-width: 52ch;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+        margin-top: 1.25rem;
+      }
+
+      .sidebar {
+        position: static;
+      }
+    }
+
+    /* Clean White-Paper Print / Save as PDF Mode */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10pt;
+      }
+
+      .layout {
+        grid-template-columns: 240px 1fr;
+        margin: 0;
+        padding: 0;
+        gap: 1rem;
+      }
+
+      .sidebar, .section-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        padding: 1rem;
+        break-inside: avoid;
+      }
+
+      .profile-role, .section-badge, .item-date {
+        color: #0369a1 !important;
+        background: none !important;
+      }
+
+      .summary-text, .item-desc, .meta-list, .handle-item, .pill {
+        color: #334155 !important;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header class="navbar no-print">
-    <div class="container nav-inner">
-      <a href="#profile" class="brand">Arphaxad Nyakundi</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-      <nav class="nav-links" id="navLinks">
-        <a href="#qualifications">Qualifications</a>
-        <a href="#experience">Experience</a>
-        <a href="#competencies">Skills</a>
-        <a href="#gallery">Photos</a>
-        <a href="#contact" class="nav-cta">Contact</a>
-      </nav>
+  <!-- Top Bar -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-title"><strong>Curriculum Vitae</strong> // Arphaxad Nyakundi</div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme">
+          <span id="themeLabel">Light Mode</span>
+        </button>
+        <button type="button" class="icon-btn primary" id="printBtn">
+          Save / Print PDF
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <!-- Profile & Personal Summary -->
-    <section id="profile" class="profile-section">
-      <div class="container profile-card">
-        <div class="portrait-wrap">
-          <img
-            id="profileImg"
-            src="assets/profile.jpg"
-            alt="Arphaxad Nyakundi"
-            onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='flex';"
-          />
-          <div id="portraitFallback" class="portrait-fallback" aria-hidden="true">
-            <span>AN</span>
-            <small>assets/profile.jpg</small>
-          </div>
-        </div>
-
-        <div class="profile-body">
-          <div class="status-row">
-            <span class="status-dot"></span>
-            <span data-config="availability">Open to Engineering Attachments, Roles &amp; Collaborations</span>
-          </div>
-
-          <h1>Arphaxad Nyakundi</h1>
-          <p class="headline" data-config="headline">
-            BSc. Telecommunications &amp; Information Engineering Candidate
-          </p>
-
-          <p class="bio" data-config="bio">
-            Engineering undergraduate at Dedan Kimathi University of Technology with hands-on laboratory attachment training in electrical and electronic systems, circuit diagnostics, and technical documentation.
-          </p>
-
-          <dl class="quick-facts">
-            <div>
-              <dt>Location</dt>
-              <dd data-config="location">Nairobi &amp; Nyeri, Kenya</dd>
-            </div>
-            <div>
-              <dt>Languages</dt>
-              <dd data-config="languages">English, Kiswahili</dd>
-            </div>
-            <div>
-              <dt>Institution</dt>
-              <dd data-config="institution">DeKUT</dd>
-            </div>
-            <div>
-              <dt>Email</dt>
-              <dd><a data-config-href="email" href="mailto:arphaxad@example.com" data-config="email">arphaxad@example.com</a></dd>
-            </div>
-          </dl>
-
-          <div class="profile-actions no-print">
-            <button type="button" class="btn btn-primary" id="printCvBtn">Save / Print CV (PDF)</button>
-            <a href="#contact" class="btn btn-outline">Contact &amp; Handles</a>
-          </div>
-        </div>
+  <main class="layout">
+    <!-- Left Sidebar: Portrait, Details & Handles -->
+    <aside class="sidebar">
+      <div class="avatar-box">
+        <img
+          id="profilePhoto"
+          src="assets/profile.jpg"
+          alt="Arphaxad Nyakundi"
+          onerror="this.style.display='none'; document.getElementById('avatarInitials').style.display='block';"
+        />
+        <span id="avatarInitials" class="avatar-initials" style="display:none;">AN</span>
       </div>
-    </section>
 
-    <!-- 01. Academic Qualifications -->
-    <section id="qualifications" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">01</span>
-          <h2>Academic Qualifications</h2>
-        </div>
-
-        <div class="timeline-list">
-          <article class="entry-card">
-            <div class="entry-top">
-              <div>
-                <h3>BSc. in Telecommunications &amp; Information Engineering</h3>
-                <p class="entry-org">Dedan Kimathi University of Technology (DeKUT)</p>
-              </div>
-              <span class="entry-date">2023 &ndash; Present</span>
-            </div>
-            <p class="entry-desc">
-              Coursework in Telecommunications Systems, Digital &amp; Analog Electronics, Microprocessors, Signals &amp; Systems, and Computer Networks.
-            </p>
-          </article>
-
-          <article class="entry-card">
-            <div class="entry-top">
-              <div>
-                <h3>Kenya Certificate of Secondary Education (KCSE)</h3>
-                <p class="entry-org">Kapsabet Boys High School</p>
-              </div>
-              <span class="entry-date">2019 &ndash; 2022</span>
-            </div>
-            <p class="entry-desc">
-              Completed secondary education with core focus in Mathematics, Physics, and Computer Studies.
-            </p>
-          </article>
-        </div>
+      <div class="status-tag">
+        <span class="status-dot"></span>
+        <span id="cfg-status">Open to Opportunities</span>
       </div>
-    </section>
 
-    <!-- 02. Experience -->
-    <section id="experience" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">02</span>
+      <h1 class="profile-name" id="cfg-name">Arphaxad Nyakundi</h1>
+      <p class="profile-role" id="cfg-role">Telecommunications &amp; Information Engineering</p>
+
+      <ul class="meta-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="cfg-location">Nairobi &amp; Nyeri, Kenya</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span id="cfg-university">DeKUT (BSc. TIE)</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="cfg-languages">English, Kiswahili</span>
+        </li>
+      </ul>
+
+      <p class="handles-title">Contacts &amp; Handles</p>
+      <div class="handle-links" id="handlesContainer"></div>
+    </aside>
+
+    <!-- Right Column: Structured CV Sections -->
+    <div class="content">
+      <!-- 01. About -->
+      <section class="section-card">
+        <div class="section-header">
+          <span class="section-badge">01</span>
+          <h2>Personal Profile</h2>
+        </div>
+        <p class="summary-text" id="cfg-summary"></p>
+      </section>
+
+      <!-- 02. Qualifications & Education -->
+      <section class="section-card">
+        <div class="section-header">
+          <span class="section-badge">02</span>
+          <h2>Education &amp; Qualifications</h2>
+        </div>
+        <div class="timeline" id="educationContainer"></div>
+      </section>
+
+      <!-- 03. Experience -->
+      <section class="section-card">
+        <div class="section-header">
+          <span class="section-badge">03</span>
           <h2>Experience &amp; Attachment</h2>
         </div>
+        <div class="timeline" id="experienceContainer"></div>
+      </section>
 
-        <div class="timeline-list">
-          <article class="entry-card">
-            <div class="entry-top">
-              <div>
-                <h3>Internal Industrial Attachment</h3>
-                <p class="entry-org">Department of Electrical &amp; Electronic Engineering &mdash; DeKUT</p>
-              </div>
-              <span class="entry-date">Mar 2026 &ndash; Jul 2026</span>
-            </div>
-            <p class="entry-desc">
-              Completed an 11-week practical attachment covering electronic circuit prototyping, lab instrumentation testing, embedded workflows, and formal technical reporting.
-            </p>
-          </article>
-
-          <article class="entry-card">
-            <div class="entry-top">
-              <div>
-                <h3>Legal Transcriptionist</h3>
-                <p class="entry-org">TranscribeMe</p>
-              </div>
-              <span class="entry-date">Prior Experience</span>
-            </div>
-            <p class="entry-desc">
-              Transcribed and verified legal audio recordings under strict accuracy, formatting, and confidentiality standards.
-            </p>
-          </article>
-
-          <article class="entry-card">
-            <div class="entry-top">
-              <div>
-                <h3>Inventory Management</h3>
-                <p class="entry-org">Operations &amp; Stock Control</p>
-              </div>
-              <span class="entry-date">Prior Experience</span>
-            </div>
-            <p class="entry-desc">
-              Managed stock tracking, supply reconciliation, and structured operational record-keeping.
-            </p>
-          </article>
+      <!-- 04. Skills -->
+      <section class="section-card">
+        <div class="section-header">
+          <span class="section-badge">04</span>
+          <h2>Skills &amp; Competencies</h2>
         </div>
-      </div>
-    </section>
+        <div class="skills-grid" id="skillsContainer"></div>
+      </section>
 
-    <!-- 03. Core Competencies -->
-    <section id="competencies" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">03</span>
-          <h2>Qualifications &amp; Core Skills</h2>
+      <!-- 05. Photos (Only appears when you add image paths in PROFILE_DATA.photos) -->
+      <section class="section-card no-print" id="gallerySection" style="display:none;">
+        <div class="section-header">
+          <span class="section-badge">05</span>
+          <h2>Photos &amp; Highlights</h2>
         </div>
+        <div class="gallery-grid" id="galleryContainer"></div>
+      </section>
 
-        <div class="skills-columns">
-          <div class="skill-group">
-            <h3>Engineering &amp; Electronics</h3>
-            <ul>
-              <li>Telecommunications &amp; Network Fundamentals</li>
-              <li>Analog &amp; Digital Circuit Prototyping</li>
-              <li>Microcontrollers &amp; Embedded C</li>
-              <li>Laboratory Diagnostics &amp; Instrumentation</li>
-            </ul>
+      <!-- Direct Inquiry Footer Card -->
+      <section class="section-card no-print">
+        <div class="contact-bar">
+          <div>
+            <h2 style="font-size:1.1rem; margin-bottom:0.25rem;">Direct Inquiry</h2>
+            <p>Reach out directly by email for engineering attachments, roles, or collaborations.</p>
           </div>
-
-          <div class="skill-group">
-            <h3>Software, Simulation &amp; CAD</h3>
-            <ul>
-              <li>Python, JavaScript, HTML5 &amp; CSS3</li>
-              <li>Relational Databases (SQL, MS Access)</li>
-              <li>EDA Tools (Proteus, Multisim, LTspice)</li>
-              <li>CAD &amp; Logic (AutoCAD, SolidWorks, VHDL)</li>
-            </ul>
-          </div>
-
-          <div class="skill-group">
-            <h3>Professional &amp; Communication</h3>
-            <ul>
-              <li>Technical &amp; Engineering Report Writing</li>
-              <li>Structured Record &amp; Inventory Control</li>
-              <li>Bilingual Fluency: English &amp; Kiswahili</li>
-              <li>Analytical Troubleshooting &amp; Teamwork</li>
-            </ul>
-          </div>
+          <a id="directMailBtn" href="mailto:arphaxad@example.com" class="icon-btn primary">Send Email &rarr;</a>
         </div>
-      </div>
-    </section>
-
-    <!-- 04. Photo Gallery -->
-    <section id="gallery" class="section no-print">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">04</span>
-          <h2>Gallery &amp; Highlights</h2>
-        </div>
-        <div class="gallery-grid" id="galleryGrid"></div>
-      </div>
-    </section>
-
-    <!-- 05. Contact & Social Handles -->
-    <section id="contact" class="section">
-      <div class="container contact-layout">
-        <div class="contact-details">
-          <div class="section-head">
-            <span class="section-num">05</span>
-            <h2>Contact &amp; Handles</h2>
-          </div>
-          <p class="contact-intro">
-            Available for direct inquiries, academic/industrial opportunities, and professional networking.
-          </p>
-
-          <div class="handles-stack">
-            <div class="handle-item">
-              <div>
-                <span class="handle-type">Email</span>
-                <a data-config-href="email" href="mailto:arphaxad@example.com" data-config="email" class="handle-val">arphaxad@example.com</a>
-              </div>
-              <button type="button" class="copy-btn no-print" id="copyEmailBtn">Copy</button>
-            </div>
-
-            <a data-config-href="phone" href="tel:+254700000000" class="handle-item handle-link">
-              <div>
-                <span class="handle-type">Phone / WhatsApp</span>
-                <span data-config="phoneDisplay" class="handle-val">+254 700 000 000</span>
-              </div>
-              <span class="arrow">&nearr;</span>
-            </a>
-
-            <a data-config-href="linkedin" href="https://linkedin.com/in/arphaxad-nyakundi" target="_blank" rel="noopener" class="handle-item handle-link">
-              <div>
-                <span class="handle-type">LinkedIn</span>
-                <span data-config="linkedinHandle" class="handle-val">linkedin.com/in/arphaxad-nyakundi</span>
-              </div>
-              <span class="arrow">&nearr;</span>
-            </a>
-
-            <a data-config-href="github" href="https://github.com/thearphaxads" target="_blank" rel="noopener" class="handle-item handle-link">
-              <div>
-                <span class="handle-type">GitHub</span>
-                <span data-config="githubHandle" class="handle-val">@thearphaxads</span>
-              </div>
-              <span class="arrow">&nearr;</span>
-            </a>
-
-            <a data-config-href="twitter" href="https://x.com/thearphaxads" target="_blank" rel="noopener" class="handle-item handle-link">
-              <div>
-                <span class="handle-type">X (Twitter)</span>
-                <span data-config="twitterHandle" class="handle-val">@thearphaxads</span>
-              </div>
-              <span class="arrow">&nearr;</span>
-            </a>
-          </div>
-        </div>
-
-        <form class="message-card no-print" id="quickMailForm">
-          <h3>Send a Direct Note</h3>
-          <p class="form-note">Opens your default email client pre-addressed to my inbox.</p>
-          <label>
-            Your Name
-            <input type="text" id="senderName" placeholder="Full name" required />
-          </label>
-          <label>
-            Subject
-            <input type="text" id="mailSubject" placeholder="Opportunity / Inquiry" required />
-          </label>
-          <label>
-            Message
-            <textarea id="mailBody" rows="4" placeholder="Write your message..." required></textarea>
-          </label>
-          <button type="submit" class="btn btn-primary">Compose Email &rarr;</button>
-        </form>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
-  <footer class="footer no-print">
-    <div class="container footer-inner">
-      <span>&copy; 2026 Arphaxad Nyakundi</span>
-      <a href="#profile">Back to top &uarr;</a>
-    </div>
-  </footer>
+  <script>
+    // =========================================================================
+    // EDIT YOUR CV DETAILS, HANDLES & PHOTOS HERE ANYTIME
+    // =========================================================================
+    const PROFILE_DATA = {
+      name: "Arphaxad Nyakundi",
+      initials: "AN",
+      role: "BSc. Telecommunications & Information Engineering",
+      status: "Open to Attachments & Roles",
+      location: "Nairobi & Nyeri, Kenya",
+      university: "Dedan Kimathi University of Technology",
+      languages: "English, Kiswahili",
+      photo: "assets/profile.jpg", // Upload your portrait as assets/profile.jpg
 
-  <script src="js/main.js"></script>
+      summary:
+        "Telecommunications and Information Engineering undergraduate at Dedan Kimathi University of Technology with hands-on industrial attachment experience in electrical and electronic systems, circuit diagnostics, software tools, and structured technical documentation.",
+
+      // Update your email, phone, and social handles here:
+      handles: [
+        { label: "arphaxad@example.com", href: "mailto:arphaxad@example.com", copyValue: "arphaxad@example.com" },
+        { label: "+254 700 000 000", href: "tel:+254700000000" },
+        { label: "github.com/thearphaxads", href: "https://github.com/thearphaxads" },
+        { label: "linkedin.com/in/arphaxad-nyakundi", href: "https://linkedin.com/in/arphaxad-nyakundi" },
+        { label: "x.com/thearphaxads", href: "https://x.com/thearphaxads" }
+      ],
+
+      education: [
+        {
+          title: "BSc. in Telecommunications & Information Engineering",
+          org: "Dedan Kimathi University of Technology (DeKUT)",
+          date: "2023 – Present",
+          desc: "Core studies in Telecommunications Systems, Digital & Analog Electronics, Microprocessors, Signals & Systems, and Computer Networks."
+        },
+        {
+          title: "Kenya Certificate of Secondary Education (KCSE)",
+          org: "Kapsabet Boys High School",
+          date: "2019 – 2022",
+          desc: "Completed secondary education with strong performance in Mathematics, Physics, and Computer Studies."
+        }
+      ],
+
+      experience: [
+        {
+          title: "Internal Industrial Attachment",
+          org: "Dept. of Electrical & Electronic Engineering, DeKUT",
+          date: "Mar 2026 – Jul 2026",
+          desc: "Completed an 11-week practical engineering attachment covering circuit prototyping, laboratory instrumentation testing, microcontroller workflows, and technical report writing."
+        },
+        {
+          title: "Legal Transcriptionist",
+          org: "TranscribeMe",
+          date: "Prior Experience",
+          desc: "Produced accurate legal transcripts under strict turnaround, formatting, and confidentiality requirements."
+        },
+        {
+          title: "Inventory Management",
+          org: "Operations & Stock Control",
+          date: "Prior Experience",
+          desc: "Maintained structured stock records, supply reconciliation, and operational reporting."
+        }
+      ],
+
+      skills: [
+        {
+          category: "Engineering & Electronics",
+          items: ["Telecommunications Fundamentals", "Analog & Digital Circuits", "Microcontrollers & Embedded C", "Lab Diagnostics & Testing"]
+        },
+        {
+          category: "Software & Simulation",
+          items: ["Python, JavaScript, HTML & CSS", "SQL & Relational Databases", "Proteus, Multisim & LTspice", "AutoCAD, SolidWorks & VHDL"]
+        },
+        {
+          category: "Professional Strengths",
+          items: ["Technical Report Writing", "Inventory & Record Control", "English & Kiswahili Fluency", "Analytical Problem Solving"]
+        }
+      ],
+
+      // Add photos anytime by uploading images to assets/ and listing them below:
+      // Example: { src: "assets/lab.jpg", caption: "EEE Lab Attachment" }
+      photos: []
+    };
+
+    // =========================================================================
+    // RENDER LOGIC (No need to edit below unless changing layout behavior)
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("cfg-name").textContent = PROFILE_DATA.name;
+      document.getElementById("avatarInitials").textContent = PROFILE_DATA.initials;
+      document.getElementById("cfg-role").textContent = PROFILE_DATA.role;
+      document.getElementById("cfg-status").textContent = PROFILE_DATA.status;
+      document.getElementById("cfg-location").textContent = PROFILE_DATA.location;
+      document.getElementById("cfg-university").textContent = PROFILE_DATA.university;
+      document.getElementById("cfg-languages").textContent = PROFILE_DATA.languages;
+      document.getElementById("cfg-summary").textContent = PROFILE_DATA.summary;
+      document.getElementById("profilePhoto").src = PROFILE_DATA.photo;
+
+      const emailEntry = PROFILE_DATA.handles.find((h) => h.href.startsWith("mailto:"));
+      if (emailEntry) {
+        document.getElementById("directMailBtn").href = emailEntry.href;
+      }
+
+      // Render Handles
+      const handlesEl = document.getElementById("handlesContainer");
+      handlesEl.innerHTML = PROFILE_DATA.handles
+        .map((h) => {
+          const isExternal = h.href.startsWith("http");
+          const attrs = isExternal ? 'target="_blank" rel="noopener"' : "";
+          const action = h.copyValue
+            ? `<button type="button" class="mini-copy" data-copy="${h.copyValue}">Copy</button>`
+            : `<span>&nearr;</span>`;
+          return `
+            <div class="handle-item">
+              <a class="handle-left" href="${h.href}" ${attrs}>
+                <span>${h.label}</span>
+              </a>
+              ${action}
+            </div>
+          `;
+        })
+        .join("");
+
+      handlesEl.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copy);
+            btn.textContent = "Copied";
+            setTimeout(() => (btn.textContent = "Copy"), 1800);
+          } catch {
+            btn.textContent = "Done";
+          }
+        });
+      });
+
+      // Render Education & Experience
+      const renderTimeline = (items, containerId) => {
+        document.getElementById(containerId).innerHTML = items
+          .map(
+            (item) => `
+            <article class="timeline-item">
+              <div class="item-top">
+                <h3 class="item-title">${item.title}</h3>
+                <span class="item-date">${item.date}</span>
+              </div>
+              <p class="item-org">${item.org}</p>
+              <p class="item-desc">${item.desc}</p>
+            </article>
+          `
+          )
+          .join("");
+      };
+
+      renderTimeline(PROFILE_DATA.education, "educationContainer");
+      renderTimeline(PROFILE_DATA.experience, "experienceContainer");
+
+      // Render Skills
+      document.getElementById("skillsContainer").innerHTML = PROFILE_DATA.skills
+        .map(
+          (group) => `
+          <div class="skill-box">
+            <h3>${group.category}</h3>
+            <div class="pill-wrap">
+              ${group.items.map((skill) => `<span class="pill">${skill}</span>`).join("")}
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      // Render Photos if provided
+      if (Array.isArray(PROFILE_DATA.photos) && PROFILE_DATA.photos.length > 0) {
+        document.getElementById("gallerySection").style.display = "block";
+        document.getElementById("galleryContainer").innerHTML = PROFILE_DATA.photos
+          .map(
+            (p) => `
+            <figure class="gallery-card">
+              <img src="${p.src}" alt="${p.caption}" />
+              <figcaption>${p.caption}</figcaption>
+            </figure>
+          `
+          )
+          .join("");
+      }
+
+      // Theme Toggle
+      const themeBtn = document.getElementById("themeToggle");
+      const themeLabel = document.getElementById("themeLabel");
+      themeBtn.addEventListener("click", () => {
+        const root = document.documentElement;
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        themeLabel.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+      });
+
+      // Print / Save PDF
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+    });
+  </script>
 </body>
 </html>
