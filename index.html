@@ -3,358 +3,300 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Arphaxad Nyakundi — Telecommunications & Information Engineering, Embedded IoT Systems, and Full-Stack Software Developer." />
-  <title>Arphaxad Nyakundi | Engineering &amp; Software CV</title>
+  <meta name="description" content="Arphaxad Nyakundi — Curriculum Vitae, Qualifications, Experience & Contact Details." />
+  <title>Arphaxad Nyakundi | Curriculum Vitae</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header class="navbar no-print">
     <div class="container nav-inner">
-      <a href="#hero" class="brand">
-        <span class="brand-accent">&gt;_</span> arphaxad.dev
-      </a>
+      <a href="#profile" class="brand">Arphaxad Nyakundi</a>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span>
       </button>
       <nav class="nav-links" id="navLinks">
-        <a href="#projects">Projects</a>
-        <a href="#experience">CV &amp; Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact" class="nav-cta">Contact &amp; Handles</a>
+        <a href="#qualifications">Qualifications</a>
+        <a href="#experience">Experience</a>
+        <a href="#competencies">Skills</a>
+        <a href="#gallery">Photos</a>
+        <a href="#contact" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Hero / Personal Pitch -->
-    <section id="hero" class="hero">
-      <div class="container">
-        <div class="status-badge">
-          <span class="status-dot"></span>
-          <span data-config="availability">Open to Engineering Roles, Internships &amp; Technical Builds</span>
-        </div>
-
-        <p class="eyebrow">TELECOMMUNICATIONS ENGINEERING &bull; EMBEDDED IOT &bull; FULL-STACK WEB</p>
-        <h1>Arphaxad Nyakundi</h1>
-        <p class="hero-subtitle">
-          BSc Telecommunications &amp; Information Engineering student building hardware-to-cloud systems from first principles—combining ESP32/embedded automation, digital logic design, and production full-stack web applications.
-        </p>
-
-        <div class="hero-meta">
-          <span data-config="location">Nairobi &amp; Nyeri, Kenya</span>
-          <span>&bull;</span>
-          <a data-config-href="github" href="https://github.com/thearphaxads" target="_blank" rel="noopener">github.com/thearphaxads</a>
-          <span>&bull;</span>
-          <a data-config-href="email" href="mailto:arphaxad@example.com" data-config="email">arphaxad@example.com</a>
-        </div>
-
-        <div class="hero-actions no-print">
-          <a href="#projects" class="btn btn-primary">Explore Work</a>
-          <a href="#contact" class="btn btn-outline">Contact &amp; Handles</a>
-          <button type="button" class="btn btn-ghost" id="printCvBtn">Save / Print CV</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Projects -->
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-tag">01 // PROOF OF WORK</p>
-            <h2>Featured Engineering &amp; Software Projects</h2>
-          </div>
-          <div class="filter-bar no-print" role="group" aria-label="Filter projects">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="embedded">Embedded &amp; IoT</button>
-            <button class="filter-btn" data-filter="hardware">Digital Logic</button>
-            <button class="filter-btn" data-filter="web">Full-Stack Web</button>
+    <!-- Profile & Personal Summary -->
+    <section id="profile" class="profile-section">
+      <div class="container profile-card">
+        <div class="portrait-wrap">
+          <img
+            id="profileImg"
+            src="assets/profile.jpg"
+            alt="Arphaxad Nyakundi"
+            onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='flex';"
+          />
+          <div id="portraitFallback" class="portrait-fallback" aria-hidden="true">
+            <span>AN</span>
+            <small>assets/profile.jpg</small>
           </div>
         </div>
 
-        <div class="projects-grid">
-          <article class="card project-card" data-category="embedded">
-            <div class="card-top">
-              <span class="category-pill">Embedded &amp; IoT</span>
-              <div class="card-links no-print">
-                <a data-config-href="github" href="https://github.com/thearphaxads" target="_blank" rel="noopener">Source &nearr;</a>
-              </div>
-            </div>
-            <h3>IoT Smart Water &amp; Solar Management System</h3>
-            <p>
-              Designed an automated domestic and industrial water management controller with ultrasonic tank sensing, real-time I2C LCD telemetry, cloud monitoring, and a three-source power changeover system (AC grid, solar backup, and generator).
-            </p>
-            <ul class="tag-list">
-              <li>ESP32</li>
-              <li>Embedded C++</li>
-              <li>Ultrasonic Sensing</li>
-              <li>Blynk IoT</li>
-              <li>Wokwi</li>
-            </ul>
-          </article>
-
-          <article class="card project-card" data-category="hardware">
-            <div class="card-top">
-              <span class="category-pill">Digital Logic</span>
-              <div class="card-links no-print">
-                <a data-config-href="github" href="https://github.com/thearphaxads" target="_blank" rel="noopener">Source &nearr;</a>
-              </div>
-            </div>
-            <h3>4-Bit Arithmetic Logic Unit (ALU)</h3>
-            <p>
-              Architected, simulated, and verified a multi-operation 4-bit ALU driving a hexadecimal 7-segment display decoder across schematic capture and hardware description testbenches.
-            </p>
-            <ul class="tag-list">
-              <li>VHDL</li>
-              <li>Logisim Evolution</li>
-              <li>Questa / ModelSim</li>
-              <li>GHDL</li>
-            </ul>
-          </article>
-
-          <article class="card project-card" data-category="web">
-            <div class="card-top">
-              <span class="category-pill">Full-Stack Web</span>
-              <div class="card-links no-print">
-                <a data-config-href="github" href="https://github.com/thearphaxads" target="_blank" rel="noopener">Source &nearr;</a>
-              </div>
-            </div>
-            <h3>Automated Billing &amp; Property Operations Platform</h3>
-            <p>
-              Built a full-stack relational web platform automating individual lease anniversary billing, common-rate sub-meter electricity calculations, payment proof verification, and tenant accounting.
-            </p>
-            <ul class="tag-list">
-              <li>Python / Flask</li>
-              <li>SQLAlchemy</li>
-              <li>SQLite / PostgreSQL</li>
-              <li>REST Architecture</li>
-            </ul>
-          </article>
-
-          <article class="card project-card" data-category="web">
-            <div class="card-top">
-              <span class="category-pill">Full-Stack Web</span>
-              <div class="card-links no-print">
-                <a data-config-href="github" href="https://github.com/thearphaxads" target="_blank" rel="noopener">Source &nearr;</a>
-              </div>
-            </div>
-            <h3>Client Portal &amp; Tiered Distribution Web App</h3>
-            <p>
-              Engineered a multi-tier member platform featuring role-based access control, scheduled briefing distribution, real-time alert delivery, and an administrative management dashboard.
-            </p>
-            <ul class="tag-list">
-              <li>Node.js / Express</li>
-              <li>JavaScript (ES6+)</li>
-              <li>SQLite</li>
-              <li>Role-Based Auth</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- CV: Experience & Education -->
-    <section id="experience" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-tag">02 // CURRICULUM VITAE</p>
-            <h2>Experience &amp; Education</h2>
-          </div>
-        </div>
-
-        <div class="cv-grid">
-          <!-- Experience Column -->
-          <div class="cv-column">
-            <h3 class="cv-heading">Practical &amp; Technical Experience</h3>
-
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <h4>Internal Engineering Attachment</h4>
-                <span class="cv-date">Mar 2026 &ndash; Jul 2026</span>
-              </div>
-              <p class="cv-org">Dept. of Electrical &amp; Electronic Engineering, DeKUT</p>
-              <ul class="cv-bullets">
-                <li>Completed an intensive 11-week hands-on industrial attachment covering circuit prototyping, instrumentation testing, and embedded microcontroller workflows.</li>
-                <li>Authored structured weekly engineering logs and a comprehensive technical report documenting lab diagnostics and system implementations.</li>
-              </ul>
-            </div>
-
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <h4>Independent Full-Stack &amp; Systems Builder</h4>
-                <span class="cv-date">2024 &ndash; Present</span>
-              </div>
-              <p class="cv-org">Web Platforms, Databases &amp; Financial Education Operations</p>
-              <ul class="cv-bullets">
-                <li>Designed and deployed end-to-end web applications using Python (Flask) and Node.js (Express) backed by relational SQL databases.</li>
-                <li>Built structured record-keeping, financial modeling, and operational automation workflows for real-world client and property management use cases.</li>
-              </ul>
-            </div>
-
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <h4>Legal Transcription &amp; Inventory Operations</h4>
-                <span class="cv-date">Prior Experience</span>
-              </div>
-              <p class="cv-org">TranscribeMe &amp; Operations Support</p>
-              <ul class="cv-bullets">
-                <li>Delivered high-accuracy legal transcription under strict turnaround and confidentiality standards alongside structured inventory tracking.</li>
-              </ul>
-            </div>
+        <div class="profile-body">
+          <div class="status-row">
+            <span class="status-dot"></span>
+            <span data-config="availability">Open to Engineering Attachments, Roles &amp; Collaborations</span>
           </div>
 
-          <!-- Education Column -->
-          <div class="cv-column">
-            <h3 class="cv-heading">Education &amp; Academic Focus</h3>
-
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <h4>BSc in Telecommunications &amp; Information Engineering</h4>
-                <span class="cv-date">2023 &ndash; Present</span>
-              </div>
-              <p class="cv-org">Dedan Kimathi University of Technology (DeKUT)</p>
-              <ul class="cv-bullets">
-                <li>Core focus: Digital Electronics, Microprocessors &amp; Embedded Systems, Communication Systems, Signals &amp; Systems, and Network Engineering.</li>
-                <li>Applied simulation-first engineering verification across VHDL, Proteus, Multisim, LTspice, and CAD environments.</li>
-              </ul>
-            </div>
-
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <h4>Kenya Certificate of Secondary Education (KCSE)</h4>
-                <span class="cv-date">2019 &ndash; 2022</span>
-              </div>
-              <p class="cv-org">Kapsabet Boys High School</p>
-              <ul class="cv-bullets">
-                <li>Strong foundation in Mathematics, Physics, and Computer Studies.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Technical Skills -->
-    <section id="skills" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-tag">03 // TECHNICAL TOOLKIT</p>
-            <h2>Core Competencies</h2>
-          </div>
-        </div>
-
-        <div class="skills-grid">
-          <div class="card">
-            <h3>Embedded &amp; Digital Hardware</h3>
-            <ul class="skill-list">
-              <li>ESP32 &amp; Arduino Microcontrollers</li>
-              <li>Embedded C / AVR C &amp; C++</li>
-              <li>VHDL &amp; Digital Logic Architecture</li>
-              <li>Sensors, Relays &amp; Power Changeover</li>
-              <li>IoT Telemetry (Blynk, I2C, Serial)</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Software &amp; Databases</h3>
-            <ul class="skill-list">
-              <li>Python (Flask, SQLAlchemy)</li>
-              <li>JavaScript (ES6+), HTML5, CSS3</li>
-              <li>Node.js &amp; Express</li>
-              <li>SQLite, PostgreSQL &amp; MS Access</li>
-              <li>Git, GitHub &amp; Linux/PowerShell CLI</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>EDA, CAD &amp; Simulation</h3>
-            <ul class="skill-list">
-              <li>Proteus, Multisim &amp; LTspice</li>
-              <li>Logisim Evolution &amp; Questa/ModelSim</li>
-              <li>Wokwi Hardware Simulator</li>
-              <li>AutoCAD, SolidWorks &amp; Inventor</li>
-              <li>Technical Reporting &amp; System Testing</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact & Social Handles -->
-    <section id="contact" class="section section-alt">
-      <div class="container contact-grid">
-        <div>
-          <p class="section-tag">04 // CONNECT &amp; HANDLES</p>
-          <h2>Let&rsquo;s Build Something</h2>
-          <p class="contact-desc">
-            Reach out directly via any handle below for engineering internships, embedded/IoT prototyping, or software development opportunities.
+          <h1>Arphaxad Nyakundi</h1>
+          <p class="headline" data-config="headline">
+            BSc. Telecommunications &amp; Information Engineering Candidate
           </p>
 
-          <div class="handles-list">
-            <div class="handle-row">
+          <p class="bio" data-config="bio">
+            Engineering undergraduate at Dedan Kimathi University of Technology with hands-on laboratory attachment training in electrical and electronic systems, circuit diagnostics, and technical documentation.
+          </p>
+
+          <dl class="quick-facts">
+            <div>
+              <dt>Location</dt>
+              <dd data-config="location">Nairobi &amp; Nyeri, Kenya</dd>
+            </div>
+            <div>
+              <dt>Languages</dt>
+              <dd data-config="languages">English, Kiswahili</dd>
+            </div>
+            <div>
+              <dt>Institution</dt>
+              <dd data-config="institution">DeKUT</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a data-config-href="email" href="mailto:arphaxad@example.com" data-config="email">arphaxad@example.com</a></dd>
+            </div>
+          </dl>
+
+          <div class="profile-actions no-print">
+            <button type="button" class="btn btn-primary" id="printCvBtn">Save / Print CV (PDF)</button>
+            <a href="#contact" class="btn btn-outline">Contact &amp; Handles</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. Academic Qualifications -->
+    <section id="qualifications" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2>Academic Qualifications</h2>
+        </div>
+
+        <div class="timeline-list">
+          <article class="entry-card">
+            <div class="entry-top">
               <div>
-                <span class="handle-label">Email</span>
-                <a data-config-href="email" href="mailto:arphaxad@example.com" data-config="email" class="handle-value">arphaxad@example.com</a>
+                <h3>BSc. in Telecommunications &amp; Information Engineering</h3>
+                <p class="entry-org">Dedan Kimathi University of Technology (DeKUT)</p>
+              </div>
+              <span class="entry-date">2023 &ndash; Present</span>
+            </div>
+            <p class="entry-desc">
+              Coursework in Telecommunications Systems, Digital &amp; Analog Electronics, Microprocessors, Signals &amp; Systems, and Computer Networks.
+            </p>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-top">
+              <div>
+                <h3>Kenya Certificate of Secondary Education (KCSE)</h3>
+                <p class="entry-org">Kapsabet Boys High School</p>
+              </div>
+              <span class="entry-date">2019 &ndash; 2022</span>
+            </div>
+            <p class="entry-desc">
+              Completed secondary education with core focus in Mathematics, Physics, and Computer Studies.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Experience -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2>Experience &amp; Attachment</h2>
+        </div>
+
+        <div class="timeline-list">
+          <article class="entry-card">
+            <div class="entry-top">
+              <div>
+                <h3>Internal Industrial Attachment</h3>
+                <p class="entry-org">Department of Electrical &amp; Electronic Engineering &mdash; DeKUT</p>
+              </div>
+              <span class="entry-date">Mar 2026 &ndash; Jul 2026</span>
+            </div>
+            <p class="entry-desc">
+              Completed an 11-week practical attachment covering electronic circuit prototyping, lab instrumentation testing, embedded workflows, and formal technical reporting.
+            </p>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-top">
+              <div>
+                <h3>Legal Transcriptionist</h3>
+                <p class="entry-org">TranscribeMe</p>
+              </div>
+              <span class="entry-date">Prior Experience</span>
+            </div>
+            <p class="entry-desc">
+              Transcribed and verified legal audio recordings under strict accuracy, formatting, and confidentiality standards.
+            </p>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-top">
+              <div>
+                <h3>Inventory Management</h3>
+                <p class="entry-org">Operations &amp; Stock Control</p>
+              </div>
+              <span class="entry-date">Prior Experience</span>
+            </div>
+            <p class="entry-desc">
+              Managed stock tracking, supply reconciliation, and structured operational record-keeping.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Core Competencies -->
+    <section id="competencies" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2>Qualifications &amp; Core Skills</h2>
+        </div>
+
+        <div class="skills-columns">
+          <div class="skill-group">
+            <h3>Engineering &amp; Electronics</h3>
+            <ul>
+              <li>Telecommunications &amp; Network Fundamentals</li>
+              <li>Analog &amp; Digital Circuit Prototyping</li>
+              <li>Microcontrollers &amp; Embedded C</li>
+              <li>Laboratory Diagnostics &amp; Instrumentation</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Software, Simulation &amp; CAD</h3>
+            <ul>
+              <li>Python, JavaScript, HTML5 &amp; CSS3</li>
+              <li>Relational Databases (SQL, MS Access)</li>
+              <li>EDA Tools (Proteus, Multisim, LTspice)</li>
+              <li>CAD &amp; Logic (AutoCAD, SolidWorks, VHDL)</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Professional &amp; Communication</h3>
+            <ul>
+              <li>Technical &amp; Engineering Report Writing</li>
+              <li>Structured Record &amp; Inventory Control</li>
+              <li>Bilingual Fluency: English &amp; Kiswahili</li>
+              <li>Analytical Troubleshooting &amp; Teamwork</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Photo Gallery -->
+    <section id="gallery" class="section no-print">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2>Gallery &amp; Highlights</h2>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- 05. Contact & Social Handles -->
+    <section id="contact" class="section">
+      <div class="container contact-layout">
+        <div class="contact-details">
+          <div class="section-head">
+            <span class="section-num">05</span>
+            <h2>Contact &amp; Handles</h2>
+          </div>
+          <p class="contact-intro">
+            Available for direct inquiries, academic/industrial opportunities, and professional networking.
+          </p>
+
+          <div class="handles-stack">
+            <div class="handle-item">
+              <div>
+                <span class="handle-type">Email</span>
+                <a data-config-href="email" href="mailto:arphaxad@example.com" data-config="email" class="handle-val">arphaxad@example.com</a>
               </div>
               <button type="button" class="copy-btn no-print" id="copyEmailBtn">Copy</button>
             </div>
 
-            <div class="handle-row">
+            <a data-config-href="phone" href="tel:+254700000000" class="handle-item handle-link">
               <div>
-                <span class="handle-label">GitHub</span>
-                <a data-config-href="github" href="https://github.com/thearphaxads" target="_blank" rel="noopener" data-config="githubHandle" class="handle-value">@thearphaxads</a>
+                <span class="handle-type">Phone / WhatsApp</span>
+                <span data-config="phoneDisplay" class="handle-val">+254 700 000 000</span>
               </div>
-              <span class="handle-arrow no-print">&nearr;</span>
-            </div>
+              <span class="arrow">&nearr;</span>
+            </a>
 
-            <div class="handle-row">
+            <a data-config-href="linkedin" href="https://linkedin.com/in/arphaxad-nyakundi" target="_blank" rel="noopener" class="handle-item handle-link">
               <div>
-                <span class="handle-label">LinkedIn</span>
-                <a data-config-href="linkedin" href="https://linkedin.com/in/arphaxad-nyakundi" target="_blank" rel="noopener" data-config="linkedinHandle" class="handle-value">linkedin.com/in/arphaxad-nyakundi</a>
+                <span class="handle-type">LinkedIn</span>
+                <span data-config="linkedinHandle" class="handle-val">linkedin.com/in/arphaxad-nyakundi</span>
               </div>
-              <span class="handle-arrow no-print">&nearr;</span>
-            </div>
+              <span class="arrow">&nearr;</span>
+            </a>
 
-            <div class="handle-row">
+            <a data-config-href="github" href="https://github.com/thearphaxads" target="_blank" rel="noopener" class="handle-item handle-link">
               <div>
-                <span class="handle-label">X (Twitter)</span>
-                <a data-config-href="twitter" href="https://x.com/thearphaxads" target="_blank" rel="noopener" data-config="twitterHandle" class="handle-value">@thearphaxads</a>
+                <span class="handle-type">GitHub</span>
+                <span data-config="githubHandle" class="handle-val">@thearphaxads</span>
               </div>
-              <span class="handle-arrow no-print">&nearr;</span>
-            </div>
+              <span class="arrow">&nearr;</span>
+            </a>
 
-            <div class="handle-row">
+            <a data-config-href="twitter" href="https://x.com/thearphaxads" target="_blank" rel="noopener" class="handle-item handle-link">
               <div>
-                <span class="handle-label">Phone / WhatsApp</span>
-                <a data-config-href="phone" href="tel:+254700000000" data-config="phoneDisplay" class="handle-value">+254 700 000 000</a>
+                <span class="handle-type">X (Twitter)</span>
+                <span data-config="twitterHandle" class="handle-val">@thearphaxads</span>
               </div>
-              <span class="handle-arrow no-print">&nearr;</span>
-            </div>
+              <span class="arrow">&nearr;</span>
+            </a>
           </div>
         </div>
 
-        <!-- Instant Email Composer (Works out-of-the-box with zero API keys) -->
-        <form class="card contact-form no-print" id="quickMailForm">
-          <h3>Direct Message</h3>
-          <p class="form-hint">Opens your default email client pre-addressed with your message.</p>
+        <form class="message-card no-print" id="quickMailForm">
+          <h3>Send a Direct Note</h3>
+          <p class="form-note">Opens your default email client pre-addressed to my inbox.</p>
           <label>
             Your Name
-            <input type="text" id="senderName" placeholder="Jane Doe" required />
+            <input type="text" id="senderName" placeholder="Full name" required />
           </label>
           <label>
             Subject
-            <input type="text" id="mailSubject" placeholder="Engineering Opportunity / Project Inquiry" required />
+            <input type="text" id="mailSubject" placeholder="Opportunity / Inquiry" required />
           </label>
           <label>
             Message
-            <textarea id="mailBody" rows="4" placeholder="Hi Arphaxad, I came across your portfolio..." required></textarea>
+            <textarea id="mailBody" rows="4" placeholder="Write your message..." required></textarea>
           </label>
           <button type="submit" class="btn btn-primary">Compose Email &rarr;</button>
         </form>
@@ -364,8 +306,8 @@
 
   <footer class="footer no-print">
     <div class="container footer-inner">
-      <p>&copy; 2026 Arphaxad Nyakundi (<span data-config="githubHandle">@thearphaxads</span>). Hosted on GitHub Pages.</p>
-      <a href="#hero">Back to top &uarr;</a>
+      <span>&copy; 2026 Arphaxad Nyakundi</span>
+      <a href="#profile">Back to top &uarr;</a>
     </div>
   </footer>
 
