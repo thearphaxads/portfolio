@@ -7,31 +7,38 @@
   <title>Arphaxad Nyakundi | Curriculum Vitae</title>
   <style>
     /* =====================================================================
-       COLOR PALETTE & DESIGN TOKENS (Dark Slate Default + Crisp Light Mode)
+       COLOR PALETTE & LIVELY AMBIENT TOKENS
        ===================================================================== */
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-alt: #162033;
-      --border: #334155;
+      --bg: #060913;
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-alt: rgba(30, 41, 59, 0.55);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(56, 189, 248, 0.45);
       --text: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --accent-text: #0f172a;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-text: #060913;
       --success: #34d399;
-      --shadow: 0 10px 30px -10px rgba(2, 6, 23, 0.5);
-      --radius: 14px;
+      --orb-1: rgba(14, 165, 233, 0.28);
+      --orb-2: rgba(99, 102, 241, 0.26);
+      --orb-3: rgba(16, 185, 129, 0.2);
+      --grid-line: rgba(148, 163, 184, 0.06);
+      --cursor-glow: rgba(56, 189, 248, 0.12);
+      --shadow: 0 14px 36px -12px rgba(2, 6, 23, 0.65);
+      --radius: 16px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     [data-theme="light"] {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --border: #e2e8f0;
+      --bg: #eef4fb;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-alt: rgba(241, 245, 249, 0.75);
+      --border: rgba(15, 23, 42, 0.1);
+      --border-hover: rgba(2, 132, 199, 0.4);
       --text: #0f172a;
       --text-secondary: #334155;
       --text-muted: #64748b;
@@ -39,7 +46,12 @@
       --accent-soft: rgba(2, 132, 199, 0.1);
       --accent-text: #ffffff;
       --success: #059669;
-      --shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.08);
+      --orb-1: rgba(56, 189, 248, 0.34);
+      --orb-2: rgba(129, 140, 248, 0.28);
+      --orb-3: rgba(52, 211, 153, 0.26);
+      --grid-line: rgba(15, 23, 42, 0.045);
+      --cursor-glow: rgba(2, 132, 199, 0.1);
+      --shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.1);
     }
 
     *, *::before, *::after {
@@ -57,7 +69,9 @@
       color: var(--text);
       font-family: var(--font-sans);
       line-height: 1.6;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     a {
@@ -65,10 +79,98 @@
       text-decoration: none;
     }
 
+    /* =====================================================================
+       LIVELY AMBIENT BACKGROUND (Aurora Orbs + Architectural Grid + Glow)
+       ===================================================================== */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 35%, transparent 100%);
+    }
+
+    .cursor-spotlight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        520px circle at var(--mx, 50%) var(--my, 25%),
+        var(--cursor-glow),
+        transparent 70%
+      );
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.9;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 480px;
+      height: 480px;
+      top: -120px;
+      left: -80px;
+      background: var(--orb-1);
+      animation: driftOne 18s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 520px;
+      height: 520px;
+      top: 18%;
+      right: -140px;
+      background: var(--orb-2);
+      animation: driftTwo 23s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 440px;
+      height: 440px;
+      bottom: -120px;
+      left: 28%;
+      background: var(--orb-3);
+      animation: driftThree 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftOne {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(90px, 70px) scale(1.12); }
+    }
+
+    @keyframes driftTwo {
+      0% { transform: translate(0, 0) scale(1.05); }
+      100% { transform: translate(-100px, 85px) scale(0.95); }
+    }
+
+    @keyframes driftThree {
+      0% { transform: translate(0, 0) scale(0.96); }
+      100% { transform: translate(75px, -80px) scale(1.1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb { animation: none; }
+    }
+
     /* Top Utility Bar */
     .topbar {
       border-bottom: 1px solid var(--border);
       background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       position: sticky;
       top: 0;
       z-index: 40;
@@ -105,7 +207,7 @@
       align-items: center;
       gap: 0.4rem;
       padding: 0.45rem 0.85rem;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text-secondary);
@@ -144,15 +246,27 @@
       align-items: start;
     }
 
-    /* Left Sticky Profile Card */
-    .sidebar {
-      position: sticky;
-      top: 4.5rem;
+    /* Frosted Glass Cards */
+    .sidebar,
+    .section-card {
       background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1.75rem;
       box-shadow: var(--shadow);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .section-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    /* Left Sticky Profile Card */
+    .sidebar {
+      position: sticky;
+      top: 4.5rem;
     }
 
     .avatar-box {
@@ -166,6 +280,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 0 24px var(--accent-soft);
     }
 
     .avatar-box img {
@@ -189,7 +304,7 @@
       font-size: 0.75rem;
       font-weight: 500;
       color: var(--success);
-      background: rgba(52, 211, 153, 0.12);
+      background: rgba(52, 211, 153, 0.14);
       padding: 0.25rem 0.7rem;
       border-radius: 999px;
       margin-bottom: 0.85rem;
@@ -270,6 +385,7 @@
     .handle-item:hover {
       border-color: var(--accent);
       color: var(--text);
+      transform: translateX(2px);
     }
 
     .handle-left {
@@ -304,14 +420,6 @@
     .content {
       display: grid;
       gap: 1.5rem;
-    }
-
-    .section-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      box-shadow: var(--shadow);
     }
 
     .section-header {
@@ -365,6 +473,7 @@
       height: 10px;
       border-radius: 50%;
       background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
     }
 
     .item-top {
@@ -438,7 +547,7 @@
       border-radius: 6px;
     }
 
-    /* Optional Photo Gallery (Automatically shown when photos are added) */
+    /* Optional Photo Gallery */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -494,7 +603,8 @@
 
     /* Clean White-Paper Print / Save as PDF Mode */
     @media print {
-      .no-print {
+      .no-print,
+      .bg-canvas {
         display: none !important;
       }
 
@@ -513,6 +623,7 @@
 
       .sidebar, .section-card {
         background: #ffffff !important;
+        backdrop-filter: none !important;
         border: 1px solid #cbd5e1 !important;
         box-shadow: none !important;
         padding: 1rem;
@@ -531,6 +642,15 @@
   </style>
 </head>
 <body>
+  <!-- Lively Ambient Background Layer -->
+  <div class="bg-canvas no-print" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="bg-grid"></div>
+    <div class="cursor-spotlight" id="cursorSpotlight"></div>
+  </div>
+
   <!-- Top Bar -->
   <header class="topbar no-print">
     <div class="topbar-inner">
@@ -624,7 +744,7 @@
         <div class="skills-grid" id="skillsContainer"></div>
       </section>
 
-      <!-- 05. Photos (Only appears when you add image paths in PROFILE_DATA.photos) -->
+      <!-- 05. Photos (Appears automatically once you add image paths in PROFILE_DATA.photos) -->
       <section class="section-card no-print" id="gallerySection" style="display:none;">
         <div class="section-header">
           <span class="section-badge">05</span>
@@ -729,7 +849,7 @@
     };
 
     // =========================================================================
-    // RENDER LOGIC (No need to edit below unless changing layout behavior)
+    // RENDER & INTERACTIVITY LOGIC
     // =========================================================================
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("cfg-name").textContent = PROFILE_DATA.name;
@@ -827,6 +947,15 @@
           `
           )
           .join("");
+      }
+
+      // Interactive Cursor Spotlight
+      const spotlight = document.getElementById("cursorSpotlight");
+      if (spotlight && window.matchMedia("(pointer: fine)").matches) {
+        window.addEventListener("pointermove", (e) => {
+          spotlight.style.setProperty("--mx", `${e.clientX}px`);
+          spotlight.style.setProperty("--my", `${e.clientY}px`);
+        }, { passive: true });
       }
 
       // Theme Toggle
